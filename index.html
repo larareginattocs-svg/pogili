@@ -2,6 +2,10 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
+<script>
+  // links de confirmação / troca de senha do painel que caírem aqui vão para o painel
+  if (/(access_token|type=recovery|type=signup|error_code)=?/.test(location.hash)) location.replace("admin.html" + location.hash);
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#FBF5E8">
