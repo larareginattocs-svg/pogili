@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#C8231B">
+<title>Painel · Pogili – Casa de Massas</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@500;600;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fundo:#F6F4F0; --branco:#fff; --vermelho:#C8231B; --vermelho-esc:#A11A13; --verde:#1F7A3E;
+  --amarelo:#FFB800; --tinta:#1E1B18; --suave:#6B645C; --linha:#E8E3DA; --raio:16px;
+  --sombra:0 1px 2px rgba(30,27,24,.05),0 10px 28px -14px rgba(30,27,24,.25);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Nunito Sans",system-ui,sans-serif;background:var(--fundo);color:var(--tinta);line-height:1.45;-webkit-font-smoothing:antialiased;min-height:100vh}
+h1,h2,h3,.poppins{font-family:"Poppins",system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+.oculto{display:none !important}
+
+/* ---------- login ---------- */
+.tela-login{min-height:100vh;display:grid;place-items:center;padding:24px;
+  background:radial-gradient(circle at 80% 10%,#fff 0,transparent 50%),linear-gradient(180deg,#F3F1EC,#E9E4DC)}
+.caixa-login{width:min(400px,100%);background:#fff;border-radius:24px;box-shadow:var(--sombra);padding:30px 26px;text-align:center;position:relative;overflow:hidden}
+.caixa-login::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,var(--verde) 0 33.33%,#fff 33.33% 66.66%,var(--vermelho) 66.66%)}
+.caixa-login img{width:96px;margin:4px auto 10px}
+.caixa-login h1{font-size:1.4rem;font-weight:800}
+.caixa-login p.sub{color:var(--suave);font-size:.95rem;margin:4px 0 20px}
+.caixa-login form{display:grid;gap:12px;text-align:left}
+.caixa-login .links{display:flex;justify-content:space-between;gap:10px;margin-top:14px;font-size:.88rem}
+.link{background:none;border:0;color:var(--vermelho);font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.msg{font-size:.9rem;padding:10px 12px;border-radius:10px;text-align:left}
+.msg.erro{background:#FDECEA;color:var(--vermelho-esc)}
+.msg.ok{background:#E6F4EA;color:var(--verde)}
+
+/* ---------- campos ---------- */
+label.campo{display:grid;gap:6px;font-weight:700;font-size:.9rem}
+label.campo small{font-weight:400;color:var(--suave);font-size:.8rem}
+.entrada,select.entrada,textarea.entrada{width:100%;padding:12px 14px;border:1.5px solid var(--linha);border-radius:12px;background:#fff;font-size:1rem;outline:none;transition:border .15s}
+.entrada:focus{border-color:var(--tinta)}
+textarea.entrada{min-height:84px;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;border-radius:999px;
+  padding:12px 20px;font-family:"Poppins",sans-serif;font-weight:600;font-size:.95rem;text-decoration:none;transition:transform .12s,background .15s}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.55;cursor:wait}
+.btn-pri{background:var(--vermelho);color:#fff}.btn-pri:hover{background:var(--vermelho-esc)}
+.btn-ama{background:var(--amarelo);color:var(--tinta)}
+.btn-sec{background:#fff;color:var(--tinta);border:1.5px solid var(--linha)}.btn-sec:hover{border-color:var(--tinta)}
+.btn-perigo{background:#fff;color:var(--vermelho);border:1.5px solid #F3C6C2}
+.btn-larg{width:100%}
+.interruptor{position:relative;width:46px;height:26px;flex:none;cursor:pointer}
+.interruptor input{opacity:0;width:0;height:0}
+.interruptor span{position:absolute;inset:0;border-radius:999px;background:#D6D0C6;transition:.2s}
+.interruptor span::after{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:.2s}
+.interruptor input:checked+span{background:var(--verde)}
+.interruptor input:checked+span::after{transform:translateX(20px)}
+.linha-bool{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1.5px solid var(--linha);border-radius:12px;background:#fff}
+.linha-bool b{font-size:.92rem}.linha-bool small{display:block;color:var(--suave);font-weight:400;font-size:.8rem}
+
+/* ---------- painel ---------- */
+.barra{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--linha)}
+.barra .topo-b{display:flex;align-items:center;gap:12px;padding:10px 16px;max-width:1000px;margin:0 auto}
+.barra .marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.barra .marca img{width:38px}
+.barra .marca b{font-family:"Lobster",cursive;color:var(--vermelho);font-size:1.4rem;font-weight:400;line-height:1}
+.barra .marca span{font-family:"Poppins";font-weight:600;font-size:.78rem;color:var(--suave);display:block}
+.barra .acoes-b{margin-left:auto;display:flex;gap:8px;align-items:center}
+.barra .acoes-b .btn{padding:8px 14px;font-size:.85rem}
+.usuario{font-size:.8rem;color:var(--suave);text-align:right;line-height:1.2}
+@media (max-width:640px){.usuario{display:none}}
+.abas{display:flex;gap:6px;overflow-x:auto;padding:8px 16px 10px;max-width:1000px;margin:0 auto;scrollbar-width:none}
+.abas::-webkit-scrollbar{display:none}
+.abas button{flex:none;border:0;background:transparent;padding:9px 14px;border-radius:999px;cursor:pointer;
+  font-family:"Poppins";font-weight:600;font-size:.88rem;color:var(--suave)}
+.abas button.ativa{background:var(--tinta);color:#fff}
+main{max-width:1000px;margin:0 auto;padding:20px 16px 120px}
+.cab-secao{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.cab-secao h2{font-size:1.45rem;font-weight:800;letter-spacing:-.01em}
+.cab-secao p{color:var(--suave);font-size:.92rem;max-width:56ch}
+.grupo{background:#fff;border-radius:var(--raio);box-shadow:var(--sombra);margin-bottom:18px;overflow:hidden}
+.grupo-cab{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--linha);background:#FCFBF9}
+.grupo-cab h3{font-size:1.05rem;font-weight:700;flex:1}
+.grupo-cab .mini{font-size:.8rem;color:var(--suave);font-weight:600}
+.vazio{padding:22px;text-align:center;color:var(--suave);font-size:.92rem}
+.linha-reg{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--linha)}
+.linha-reg:last-child{border-bottom:0}
+.linha-reg.inativo .info,.linha-reg.inativo .miniatura{opacity:.45}
+.miniatura{width:56px;height:56px;border-radius:12px;object-fit:cover;flex:none;background:var(--fundo)}
+.miniatura.sem{display:grid;place-items:center;font-size:1.4rem}
+.info{flex:1;min-width:0}
+.info b{display:block;font-size:.98rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.info > span{display:block;font-size:.84rem;color:var(--suave);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.info .preco{color:var(--vermelho);font-weight:800}
+.selo{display:inline-block;font-size:.68rem;font-weight:800;padding:2px 7px;border-radius:6px;margin-left:6px;vertical-align:middle;letter-spacing:.02em}
+.selo.ver{background:#FDECEA;color:var(--vermelho)} .selo.cin{background:#EEE;color:#777} .selo.ama{background:#FFF3CC;color:#8A6400}
+.icones{display:flex;align-items:center;gap:4px;flex:none}
+.ico{width:36px;height:36px;border-radius:10px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;color:var(--suave)}
+.ico:hover{background:var(--fundo);color:var(--tinta)}
+.ico svg{width:19px;height:19px}
+.ico[disabled]{opacity:.25;cursor:default}
+@media (max-width:560px){.ico.ordem{display:none}.linha-reg{gap:10px;padding:12px}}
+.botao-add{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;border:0;background:transparent;cursor:pointer;
+  color:var(--vermelho);font-family:"Poppins";font-weight:600;font-size:.9rem;border-top:1px dashed var(--linha)}
+.botao-add:hover{background:#FFF8F7}
+.carregando{padding:40px;text-align:center;color:var(--suave)}
+
+/* horário */
+.dia{display:grid;grid-template-columns:110px 46px 1fr;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--linha)}
+.dia:last-child{border-bottom:0}
+.dia b{font-size:.95rem}
+.dia .horas{display:flex;align-items:center;gap:8px}
+.dia .horas input{padding:9px 10px;max-width:120px}
+.dia .fechado-txt{color:var(--suave);font-size:.9rem}
+@media (max-width:480px){.dia{grid-template-columns:1fr 46px}.dia .horas,.dia .fechado-txt{grid-column:1/-1}}
+
+/* ---------- formulário (janela) ---------- */
+.fundo-modal{position:fixed;inset:0;z-index:100;background:rgba(20,14,10,.5);display:flex;align-items:flex-end;justify-content:center}
+@media (min-width:700px){.fundo-modal{align-items:center;padding:20px}}
+.modal{background:#fff;width:min(560px,100%);max-height:94vh;display:flex;flex-direction:column;border-radius:22px 22px 0 0;animation:sobe .25s ease}
+@media (min-width:700px){.modal{border-radius:22px}}
+@keyframes sobe{from{transform:translateY(40px);opacity:.5}}
+.modal-cab{display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--linha)}
+.modal-cab h3{flex:1;font-size:1.15rem;font-weight:700}
+.modal-corpo{padding:18px;overflow:auto;display:grid;gap:14px}
+.modal-rodape{display:flex;gap:10px;padding:14px 18px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--linha)}
+.modal-rodape .btn{flex:1}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.foto-campo{display:flex;gap:14px;align-items:center}
+.foto-campo .prev{width:96px;height:96px;border-radius:14px;object-fit:cover;background:var(--fundo);flex:none;display:grid;place-items:center;font-size:2rem;color:#C9C1B5;overflow:hidden}
+.foto-campo .prev img{width:100%;height:100%;object-fit:cover}
+.foto-campo .bts{display:grid;gap:8px}
+.foto-campo .btn{padding:9px 14px;font-size:.85rem}
+.prev-disco{width:180px;height:180px;margin:0 auto;border-radius:50%;overflow:hidden;background:var(--fundo);box-shadow:0 0 0 8px #2a201a}
+.prev-disco img{width:100%;height:100%;object-fit:cover}
+input[type=range]{width:100%;accent-color:var(--vermelho)}
+
+/* aviso flutuante */
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);z-index:200;background:var(--tinta);color:#fff;font-weight:700;
+  padding:12px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:92vw;text-align:center}
+.toast.mostra{opacity:1;transform:translate(-50%,0)}
+.toast.erro{background:var(--vermelho)}
+.nota{background:#FFF8E5;border:1px solid #F5E0A6;color:#6B5200;border-radius:12px;padding:12px 14px;font-size:.88rem}
+</style>
+</head>
+<body>
+
+<!-- ================= LOGIN ================= -->
+<section class="tela-login oculto" id="tela-login">
+  <div class="caixa-login">
+    <img src="logo.webp" alt="Pogili – Casa de Massas">
+    <h1 id="login-titulo">Painel da Pogili</h1>
+    <p class="sub" id="login-sub">Entre para atualizar o site.</p>
+
+    <form id="form-login" autocomplete="on">
+      <label class="campo">E-mail<input class="entrada" type="email" name="email" autocomplete="username" required></label>
+      <label class="campo" id="campo-senha">Senha<input class="entrada" type="password" name="senha" autocomplete="current-password" minlength="6" required></label>
+      <label class="campo oculto" id="campo-senha2">Repita a senha<input class="entrada" type="password" name="senha2" autocomplete="new-password" minlength="6"></label>
+      <div class="msg oculto" id="login-msg"></div>
+      <button class="btn btn-pri btn-larg" type="submit" id="login-botao">Entrar</button>
+    </form>
+    <div class="links" id="login-links">
+      <button class="link" type="button" data-modo="primeiro">Primeiro acesso</button>
+      <button class="link" type="button" data-modo="esqueci">Esqueci a senha</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAINEL ================= -->
+<div class="oculto" id="tela-painel">
+  <header class="barra">
+    <div class="topo-b">
+      <a class="marca" href="index.html" target="_blank" rel="noopener" title="Abrir o site">
+        <img src="logo.webp" alt=""><div><b>Pogili</b><span>Painel do site</span></div>
+      </a>
+      <div class="acoes-b">
+        <div class="usuario"><span id="u-email"></span><br><b id="u-papel"></b></div>
+        <a class="btn btn-sec" href="index.html" target="_blank" rel="noopener">Ver site</a>
+        <button class="btn btn-sec" id="sair">Sair</button>
+      </div>
+    </div>
+    <nav class="abas" id="abas">
+      <button data-aba="cardapio" class="ativa">Cardápio</button>
+      <button data-aba="combos">Combos</button>
+      <button data-aba="destaques">Destaques do topo</button>
+      <button data-aba="horario">Horário</button>
+      <button data-aba="avisos">Avisos</button>
+      <button data-aba="equipe" class="oculto" id="aba-equipe">Equipe</button>
+    </nav>
+  </header>
+  <main id="conteudo"><div class="carregando">Carregando…</div></main>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<div id="modais"></div>
+
+<!-- ================= CONFIGURAÇÃO ================= -->
+<script src="config-supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const $ = (q, el = document) => el.querySelector(q);
+const $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const brl = v => (v === null || v === undefined || v === "") ? "" : "R$ " + Number(v).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const lerPreco = t => { if (t === null || t === undefined) return null; t = String(t).replace(/[^\d,.-]/g, "").trim(); if (!t) return null;
+  if (t.includes(",")) t = t.replace(/\./g, "").replace(",", "."); const n = Number(t); return isNaN(n) ? NaN : Math.round(n * 100) / 100; };
+const precoTexto = v => (v === null || v === undefined) ? "" : Number(v).toFixed(2).replace(".", ",");
+
+function toast(txt, erro) {
+  const t = $("#toast"); t.textContent = txt; t.classList.toggle("erro", !!erro); t.classList.add("mostra");
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("mostra"), erro ? 4500 : 2200);
+}
+function traduzErro(e) {
+  const m = (e && (e.message || e.error_description || e.msg)) || String(e);
+  if (/Invalid login credentials/i.test(m)) return "E-mail ou senha incorretos.";
+  if (/Email not confirmed/i.test(m)) return "Confirme seu e-mail primeiro: abra o link que chegou na sua caixa de entrada.";
+  if (/already registered|already been registered/i.test(m)) return "Esse e-mail já tem senha. Use “Entrar” ou “Esqueci a senha”.";
+  if (/row-level security|permission denied|violates row-level/i.test(m)) return "Sem permissão para isso. Seu e-mail está na equipe?";
+  if (/rate limit|too many/i.test(m)) return "Muitas tentativas seguidas. Espere alguns minutos e tente de novo.";
+  if (/Password should be/i.test(m)) return "A senha precisa ter pelo menos 6 caracteres.";
+  if (/Failed to fetch|NetworkError/i.test(m)) return "Sem conexão com o servidor. Verifique a internet.";
+  return m;
+}
+
+/* ================= CONEXÃO ================= */
+const CFG = window.POGILI_SUPABASE || {};
+if (!CFG.url || !CFG.chave || !window.supabase) {
+  document.body.innerHTML = '<div class="tela-login"><div class="caixa-login"><img src="logo.webp" alt=""><h1>Painel não configurado</h1>' +
+    '<p class="sub">Preencha a URL e a chave do Supabase no arquivo <b>config-supabase.js</b> e publique de novo.</p></div></div>';
+  throw new Error("Supabase não configurado");
+}
+const sb = window.supabase.createClient(CFG.url, CFG.chave);
+let EU = null;      // { email, papel }
+
+/* ================= LOGIN ================= */
+let modoLogin = "entrar";
+function definirModo(m) {
+  modoLogin = m;
+  const f = $("#form-login");
+  $("#login-msg").classList.add("oculto");
+  $("#campo-senha").classList.toggle("oculto", m === "esqueci");
+  f.senha.required = m !== "esqueci";
+  $("#campo-senha2").classList.toggle("oculto", !(m === "primeiro" || m === "nova"));
+  f.senha2.required = (m === "primeiro" || m === "nova");
+  f.email.closest("label").classList.toggle("oculto", m === "nova");
+  f.email.required = m !== "nova";
+  f.senha.autocomplete = (m === "entrar") ? "current-password" : "new-password";
+  const t = { entrar: ["Painel da Pogili", "Entre para atualizar o site.", "Entrar"],
+              primeiro: ["Primeiro acesso", "Use o e-mail que foi cadastrado na equipe e crie sua senha.", "Criar minha senha"],
+              esqueci: ["Esqueci a senha", "Vamos enviar um link para você criar uma senha nova.", "Enviar link"],
+              nova: ["Nova senha", "Digite a senha nova duas vezes.", "Salvar senha"] }[m];
+  $("#login-titulo").textContent = t[0]; $("#login-sub").textContent = t[1]; $("#login-botao").textContent = t[2];
+  $("#login-links").innerHTML = m === "entrar"
+    ? '<button class="link" type="button" data-modo="primeiro">Primeiro acesso</button><button class="link" type="button" data-modo="esqueci">Esqueci a senha</button>'
+    : (m === "nova" ? "" : '<button class="link" type="button" data-modo="entrar">← Voltar para entrar</button>');
+}
+$("#login-links").addEventListener("click", e => { const b = e.target.closest("[data-modo]"); if (b) definirModo(b.dataset.modo); });
+function msgLogin(txt, tipo) { const m = $("#login-msg"); m.textContent = txt; m.className = "msg " + tipo; m.classList.remove("oculto"); }
+
+$("#form-login").addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = e.target, email = f.email.value.trim().toLowerCase(), senha = f.senha.value, b = $("#login-botao");
+  if ((modoLogin === "primeiro" || modoLogin === "nova") && senha !== f.senha2.value) return msgLogin("As duas senhas não são iguais.", "erro");
+  b.disabled = true;
+  try {
+    if (modoLogin === "entrar") {
+      const { error } = await sb.auth.signInWithPassword({ email, password: senha });
+      if (error) throw error;
+      await entrarNoPainel();
+    } else if (modoLogin === "primeiro") {
+      const { data: pode, error: e1 } = await sb.rpc("email_na_equipe", { p_email: email });
+      if (e1) throw e1;
+      if (!pode) throw new Error("Esse e-mail ainda não foi adicionado à equipe. Peça para a administradora liberar.");
+      const { data, error } = await sb.auth.signUp({ email, password: senha, options: { emailRedirectTo: location.origin + location.pathname } });
+      if (error) throw error;
+      if (!data.session) { definirModo("entrar"); msgLogin("Pronto! Enviamos um e-mail de confirmação. Abra o link e depois entre com sua senha.", "ok"); }
+      else await entrarNoPainel();
+    } else if (modoLogin === "esqueci") {
+      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+      if (error) throw error;
+      msgLogin("Se esse e-mail estiver cadastrado, o link chega em alguns minutos. Confira também o spam.", "ok");
+    } else if (modoLogin === "nova") {
+      const { error } = await sb.auth.updateUser({ password: senha });
+      if (error) throw error;
+      toast("Senha alterada!"); definirModo("entrar"); await entrarNoPainel();
+    }
+  } catch (err) { msgLogin(traduzErro(err), "erro"); }
+  b.disabled = false;
+});
+
+$("#sair").onclick = async () => { await sb.auth.signOut(); location.reload(); };
+
+async function entrarNoPainel() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) { $("#tela-painel").classList.add("oculto"); $("#tela-login").classList.remove("oculto"); return; }
+  const email = (session.user.email || "").toLowerCase();
+  const { data, error } = await sb.from("equipe").select("*").ilike("email", email).maybeSingle();
+  if (error || !data) {
+    $("#tela-login").classList.remove("oculto"); $("#tela-painel").classList.add("oculto");
+    msgLogin("Você entrou como " + email + ", mas esse e-mail não está na equipe. Peça para a administradora liberar.", "erro");
+    await sb.auth.signOut(); return;
+  }
+  EU = { email, papel: data.papel, nome: data.nome };
+  $("#u-email").textContent = data.nome || email;
+  $("#u-papel").textContent = data.papel === "admin" ? "Administradora" : "Equipe";
+  $("#aba-equipe").classList.toggle("oculto", data.papel !== "admin");
+  $("#tela-login").classList.add("oculto"); $("#tela-painel").classList.remove("oculto");
+  abrirAba(sessionStorage.getItem("pogili-aba") || "cardapio");
+}
+
+sb.auth.onAuthStateChange((ev) => {
+  if (ev === "PASSWORD_RECOVERY") { $("#tela-painel").classList.add("oculto"); $("#tela-login").classList.remove("oculto"); definirModo("nova"); }
+});
+
+/* ================= DADOS ================= */
+async function lista(tabela, ordem = "ordem") {
+  const { data, error } = await sb.from(tabela).select("*").order(ordem, { ascending: true });
+  if (error) throw error; return data || [];
+}
+async function salvar(tabela, dados, id, chave = "id") {
+  const q = id ? sb.from(tabela).update(dados).eq(chave, id) : sb.from(tabela).insert(dados);
+  const { error } = await q; if (error) throw error;
+}
+async function apagar(tabela, id, chave = "id") {
+  const { error } = await sb.from(tabela).delete().eq(chave, id); if (error) throw error;
+}
+async function trocarOrdem(tabela, a, b) {
+  let oa = a.ordem ?? 0, ob = b.ordem ?? 0; if (oa === ob) ob = oa + 1;
+  await salvar(tabela, { ordem: ob }, a.id); await salvar(tabela, { ordem: oa }, b.id);
+}
+
+/* fotos: reduz no próprio aparelho e envia */
+async function enviarFoto(arquivo, pasta) {
+  const img = await new Promise((ok, erro) => { const i = new Image(); i.onload = () => ok(i); i.onerror = erro; i.src = URL.createObjectURL(arquivo); });
+  const max = 1200, k = Math.min(1, max / Math.max(img.width, img.height));
+  const c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+  let blob = await new Promise(ok => c.toBlob(ok, "image/webp", .82)), ext = "webp";
+  if (!blob || blob.type !== "image/webp") { blob = await new Promise(ok => c.toBlob(ok, "image/jpeg", .85)); ext = "jpg"; }
+  const caminho = pasta + "/" + Date.now() + "-" + Math.random().toString(36).slice(2, 8) + "." + ext;
+  const { error } = await sb.storage.from("fotos").upload(caminho, blob, { contentType: blob.type, cacheControl: "31536000" });
+  if (error) throw error;
+  return sb.storage.from("fotos").getPublicUrl(caminho).data.publicUrl;
+}
+
+/* ================= FORMULÁRIO GENÉRICO ================= */
+// campo: { k, rotulo, tipo: texto|area|preco|bool|select|foto|linhas|data|numero|range, dica, obrig, opcoes:[[valor,rotulo]], so: fn(dados) }
+function abrirFormulario({ titulo, campos, dados = {}, pasta = "geral", aoSalvar, aoApagar, extra }) {
+  const id = "m" + Date.now();
+  const html = campos.map(c => {
+    const v = dados[c.k], nome = 'name="' + c.k + '"', obrig = c.obrig ? " required" : "";
+    const dica = c.dica ? "<small>" + esc(c.dica) + "</small>" : "";
+    const wrap = inner => '<div data-campo="' + c.k + '">' + inner + "</div>";
+    switch (c.tipo) {
+      case "area": return wrap('<label class="campo">' + esc(c.rotulo) + dica + '<textarea class="entrada" ' + nome + obrig + ">" + esc(v) + "</textarea></label>");
+      case "linhas": return wrap('<label class="campo">' + esc(c.rotulo) + dica + '<textarea class="entrada" ' + nome + ">" + esc((v || []).join("\n")) + "</textarea></label>");
+      case "preco": return wrap('<label class="campo">' + esc(c.rotulo) + dica + '<input class="entrada" inputmode="decimal" placeholder="0,00" ' + nome + obrig + ' value="' + esc(precoTexto(v)) + '"></label>');
+      case "data": return wrap('<label class="campo">' + esc(c.rotulo) + dica + '<input class="entrada" type="date" ' + nome + ' value="' + esc(v || "") + '"></label>');
+      case "range": return wrap('<label class="campo">' + esc(c.rotulo) + ' <span data-vr>' + Number(v ?? c.padrao) + "×</span>" + dica + '<input type="range" min="' + c.min + '" max="' + c.max + '" step="' + c.passo + '" ' + nome + ' value="' + Number(v ?? c.padrao) + '"></label>');
+      case "bool": return wrap('<div class="linha-bool"><div><b>' + esc(c.rotulo) + "</b>" + dica + '</div><label class="interruptor"><input type="checkbox" ' + nome + ((v ?? c.padrao) ? " checked" : "") + '><span></span></label></div>');
+      case "select": return wrap('<label class="campo">' + esc(c.rotulo) + dica + '<select class="entrada" ' + nome + obrig + ">" +
+        c.opcoes.map(([val, r]) => '<option value="' + esc(val) + '"' + (String(v ?? c.padrao ?? "") === String(val) ? " selected" : "") + ">" + esc(r) + "</option>").join("") + "</select></label>");
+      case "foto": return wrap('<label class="campo" style="margin-bottom:8px">' + esc(c.rotulo) + dica + '</label><div class="foto-campo"><div class="prev">' +
+        (v ? '<img src="' + esc(v) + '" alt="">' : "📷") + '</div><div class="bts"><label class="btn btn-sec">Escolher foto<input type="file" accept="image/*" hidden data-foto="' + c.k + '"></label>' +
+        '<button type="button" class="btn btn-perigo" data-tirar="' + c.k + '"' + (v ? "" : ' style="display:none"') + '>Tirar foto</button></div><input type="hidden" ' + nome + ' value="' + esc(v || "") + '"></div>');
+      default: return wrap('<label class="campo">' + esc(c.rotulo) + dica + '<input class="entrada" ' + nome + obrig + ' value="' + esc(v) + '"' + (c.tipo === "email" ? ' type="email"' : "") + "></label>");
+    }
+  }).join("");
+  $("#modais").insertAdjacentHTML("beforeend",
+    '<div class="fundo-modal" id="' + id + '"><form class="modal" novalidate><div class="modal-cab"><h3>' + esc(titulo) + '</h3><button type="button" class="ico" data-fechar aria-label="Fechar">✕</button></div>' +
+    '<div class="modal-corpo">' + (extra || "") + html + '<div class="msg erro oculto" data-erro></div></div>' +
+    '<div class="modal-rodape">' + (aoApagar ? '<button type="button" class="btn btn-perigo" data-apagar>Apagar</button>' : "") +
+    '<button type="submit" class="btn btn-pri">Salvar</button></div></form></div>');
+  const fundo = $("#" + id), form = $("form", fundo);
+  const fechar = () => fundo.remove();
+  fundo.addEventListener("click", e => { if (e.target === fundo || e.target.closest("[data-fechar]")) fechar(); });
+  const mostrarSo = () => campos.forEach(c => { if (c.so) $('[data-campo="' + c.k + '"]', form).classList.toggle("oculto", !c.so(lerForm())); });
+  function lerForm() {
+    const o = {};
+    campos.forEach(c => {
+      const el = form.elements[c.k]; if (!el) return;
+      if (c.tipo === "bool") o[c.k] = el.checked;
+      else if (c.tipo === "preco") o[c.k] = lerPreco(el.value);
+      else if (c.tipo === "linhas") { const l = el.value.split("\n").map(x => x.trim()).filter(Boolean); o[c.k] = l.length ? l : null; }
+      else if (c.tipo === "range") o[c.k] = Number(el.value);
+      else { const t = el.value.trim(); o[c.k] = t === "" ? null : t; }
+    });
+    return o;
+  }
+  form.addEventListener("input", e => {
+    mostrarSo();
+    if (e.target.type === "range") $("[data-vr]", e.target.closest("label")).textContent = e.target.value + "×";
+    form.dispatchEvent(new CustomEvent("mudou", { detail: lerForm() }));
+  });
+  form.addEventListener("change", e => { mostrarSo(); form.dispatchEvent(new CustomEvent("mudou", { detail: lerForm() })); });
+  $$("[data-foto]", form).forEach(inp => inp.addEventListener("change", async () => {
+    const f = inp.files[0]; if (!f) return;
+    const caixa = inp.closest(".foto-campo"), prev = $(".prev", caixa), hid = form.elements[inp.dataset.foto];
+    prev.innerHTML = "⏳";
+    try {
+      const url = await enviarFoto(f, pasta);
+      hid.value = url; prev.innerHTML = '<img src="' + esc(url) + '" alt="">'; $("[data-tirar]", caixa).style.display = "";
+      form.dispatchEvent(new CustomEvent("mudou", { detail: lerForm() }));
+      toast("Foto enviada");
+    } catch (err) { prev.innerHTML = hid.value ? '<img src="' + esc(hid.value) + '" alt="">' : "📷"; toast("Não foi possível enviar a foto: " + traduzErro(err), true); }
+    inp.value = "";
+  }));
+  $$("[data-tirar]", form).forEach(b => b.onclick = () => {
+    const caixa = b.closest(".foto-campo"); form.elements[b.dataset.tirar].value = ""; $(".prev", caixa).innerHTML = "📷"; b.style.display = "none";
+    form.dispatchEvent(new CustomEvent("mudou", { detail: lerForm() }));
+  });
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const o = lerForm(), erroEl = $("[data-erro]", form);
+    const falta = campos.find(c => c.obrig && (o[c.k] === null || o[c.k] === "") && !(c.so && !c.so(o)));
+    const precoRuim = campos.find(c => c.tipo === "preco" && Number.isNaN(o[c.k]));
+    if (falta || precoRuim) { erroEl.textContent = falta ? "Preencha: " + falta.rotulo : "Preço inválido em: " + precoRuim.rotulo + " (use 36,90)"; erroEl.classList.remove("oculto"); return; }
+    campos.forEach(c => { if (c.so && !c.so(o)) o[c.k] = c.tipo === "bool" ? false : null; });
+    const bt = $('[type="submit"]', form); bt.disabled = true; bt.textContent = "Salvando…";
+    try { await aoSalvar(o); fechar(); toast("Salvo! O site já mostra a mudança."); }
+    catch (err) { erroEl.textContent = traduzErro(err); erroEl.classList.remove("oculto"); bt.disabled = false; bt.textContent = "Salvar"; }
+  });
+  if (aoApagar) $("[data-apagar]", form).onclick = async () => {
+    if (!(await confirmar("Apagar “" + (dados.nome || dados.titulo || dados.texto || dados.email || "este item") + "”?", "Isso não pode ser desfeito."))) return;
+    try { await aoApagar(); fechar(); toast("Apagado"); } catch (err) { toast(traduzErro(err), true); }
+  };
+  mostrarSo();
+  setTimeout(() => { const pri = $("input:not([type=hidden]):not([type=file]),textarea", form); if (pri && matchMedia("(min-width:700px)").matches) pri.focus(); }, 50);
+  return form;
+}
+
+function confirmar(titulo, texto) {
+  return new Promise(ok => {
+    const id = "c" + Date.now();
+    $("#modais").insertAdjacentHTML("beforeend", '<div class="fundo-modal" id="' + id + '"><div class="modal"><div class="modal-cab"><h3>' + esc(titulo) + '</h3></div>' +
+      '<div class="modal-corpo"><p style="color:var(--suave)">' + esc(texto) + '</p></div><div class="modal-rodape"><button class="btn btn-sec" data-n>Cancelar</button><button class="btn btn-pri" data-s>Apagar</button></div></div></div>');
+    const f = $("#" + id), fim = v => { f.remove(); ok(v); };
+    $("[data-n]", f).onclick = () => fim(false); $("[data-s]", f).onclick = () => fim(true);
+    f.addEventListener("click", e => { if (e.target === f) fim(false); });
+  });
+}
+
+/* ================= LISTAS ================= */
+const ICO = {
+  sobe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>',
+  desce: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
+  edita: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
+  mais: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>'
+};
+// monta uma linha de lista com interruptor "aparece no site", ordem e editar
+function linhaRegistro({ r, titulo, sub, foto, selos = "", tabela, vizinhos, aoEditar, semAtivo, semOrdem }) {
+  const el = document.createElement("div");
+  el.className = "linha-reg" + (r.ativo === false ? " inativo" : "");
+  const i = vizinhos.indexOf(r);
+  el.innerHTML =
+    (foto !== undefined ? (foto ? '<img class="miniatura" src="' + esc(foto) + '" alt="" loading="lazy">' : '<div class="miniatura sem">🍕</div>') : "") +
+    '<div class="info"><b>' + esc(titulo) + selos + "</b>" + (sub ? "<span>" + sub + "</span>" : "") + "</div>" +
+    '<div class="icones">' +
+      (semOrdem ? "" : '<button class="ico ordem" data-sobe title="Subir"' + (i <= 0 ? " disabled" : "") + ">" + ICO.sobe + "</button>" +
+                       '<button class="ico ordem" data-desce title="Descer"' + (i >= vizinhos.length - 1 ? " disabled" : "") + ">" + ICO.desce + "</button>") +
+      (semAtivo ? "" : '<label class="interruptor" title="Aparece no site"><input type="checkbox"' + (r.ativo !== false ? " checked" : "") + "><span></span></label>") +
+      '<button class="ico" data-edita title="Editar">' + ICO.edita + "</button>" +
+    "</div>";
+  const at = $(".interruptor input", el);
+  if (at) at.onchange = async () => {
+    try { await salvar(tabela, { ativo: at.checked }, r.id); r.ativo = at.checked; el.classList.toggle("inativo", !at.checked); toast(at.checked ? "Aparece no site" : "Escondido do site"); }
+    catch (err) { at.checked = !at.checked; toast(traduzErro(err), true); }
+  };
+  if (!semOrdem) {
+    $("[data-sobe]", el).onclick = async () => { try { await trocarOrdem(tabela, r, vizinhos[i - 1]); recarregar(); } catch (err) { toast(traduzErro(err), true); } };
+    $("[data-desce]", el).onclick = async () => { try { await trocarOrdem(tabela, r, vizinhos[i + 1]); recarregar(); } catch (err) { toast(traduzErro(err), true); } };
+  }
+  $("[data-edita]", el).onclick = aoEditar;
+  $(".info", el).style.cursor = "pointer"; $(".info", el).onclick = aoEditar;
+  return el;
+}
+const proximaOrdem = l => l.reduce((m, x) => Math.max(m, x.ordem ?? 0), 0) + 1;
+function grupo(titulo, mini, acaoCab) {
+  const g = document.createElement("div"); g.className = "grupo";
+  g.innerHTML = '<div class="grupo-cab"><h3>' + esc(titulo) + "</h3>" + (mini ? '<span class="mini">' + esc(mini) + "</span>" : "") + "</div>";
+  if (acaoCab) { const b = document.createElement("button"); b.className = "ico"; b.title = "Editar"; b.innerHTML = ICO.edita; b.onclick = acaoCab; $(".grupo-cab", g).appendChild(b); }
+  return g;
+}
+function botaoAdd(txt, fn) { const b = document.createElement("button"); b.className = "botao-add"; b.innerHTML = ICO.mais + esc(txt); b.onclick = fn; return b; }
+function cabecalho(titulo, texto, botao) {
+  const d = document.createElement("div"); d.className = "cab-secao";
+  d.innerHTML = "<div><h2>" + esc(titulo) + "</h2><p>" + texto + "</p></div>";
+  if (botao) d.appendChild(botao); return d;
+}
+
+/* ================= ABAS ================= */
+let abaAtual = "cardapio";
+function abrirAba(n) {
+  if (n === "equipe" && EU?.papel !== "admin") n = "cardapio";
+  abaAtual = n; sessionStorage.setItem("pogili-aba", n);
+  $$("#abas button").forEach(b => b.classList.toggle("ativa", b.dataset.aba === n));
+  recarregar();
+}
+$("#abas").addEventListener("click", e => { const b = e.target.closest("[data-aba]"); if (b) abrirAba(b.dataset.aba); });
+async function recarregar() {
+  const main = $("#conteudo");
+  try { await TELAS[abaAtual](main); }
+  catch (err) { main.innerHTML = '<div class="grupo"><div class="vazio">Não foi possível carregar: ' + esc(traduzErro(err)) + "</div></div>"; }
+}
+
+const CAMPOS_ITEM = cats => [
+  { k: "nome", rotulo: "Nome", obrig: true },
+  { k: "categoria_id", rotulo: "Categoria", tipo: "select", obrig: true, opcoes: cats.map(c => [c.id, c.nome]) },
+  { k: "foto_url", rotulo: "Foto", tipo: "foto", dica: "Opcional. Com foto, o item abre numa janela com botão de pedido." },
+  { k: "detalhe", rotulo: "Tamanho / detalhe", dica: "Ex.: 8 fatias · 35cm" },
+  { k: "descricao", rotulo: "Ingredientes ou descrição", tipo: "area" },
+  { k: "preco", rotulo: "Preço", tipo: "preco", dica: "Ex.: 36,90" },
+  { k: "prefixo_preco", rotulo: "Antes do preço", dica: "Opcional. Ex.: a partir de" },
+  { k: "preco_antigo", rotulo: "Preço antigo (promoção)", tipo: "preco", dica: "Aparece riscado. Deixe vazio se não estiver em promoção." },
+  { k: "ativo", rotulo: "Aparece no site", tipo: "bool", padrao: true }
+];
+
+const TELAS = {
+  /* ---------- CARDÁPIO ---------- */
+  async cardapio(main) {
+    const [cats, itens] = await Promise.all([lista("categorias"), lista("itens")]);
+    main.innerHTML = "";
+    const novaCat = () => abrirFormulario({
+      titulo: "Nova categoria", campos: CAMPOS_CAT, dados: { ativo: true },
+      aoSalvar: o => salvar("categorias", { ...o, ordem: proximaOrdem(cats) }).then(recarregar)
+    });
+    const btn = document.createElement("button"); btn.className = "btn btn-sec"; btn.innerHTML = ICO.mais + "Nova categoria"; btn.onclick = novaCat;
+    main.appendChild(cabecalho("Cardápio", "Toque num item para editar. O interruptor verde mostra ou esconde do site, sem apagar.", btn));
+    if (!cats.length) main.insertAdjacentHTML("beforeend", '<div class="grupo"><div class="vazio">Nenhuma categoria ainda. Crie a primeira (ex.: Pizzas).</div></div>');
+    cats.forEach((c, ci) => {
+      const doGrupo = itens.filter(i => i.categoria_id === c.id);
+      const g = grupo(c.nome + (c.ativo === false ? " (escondida)" : ""), doGrupo.length + (doGrupo.length === 1 ? " item" : " itens"), () => abrirFormulario({
+        titulo: "Editar categoria", campos: CAMPOS_CAT, dados: c,
+        extra: '<div style="display:flex;gap:8px"><button type="button" class="btn btn-sec" style="flex:1" data-cs="' + c.id + '"' + (ci === 0 ? " disabled" : "") + '>↑ Subir</button><button type="button" class="btn btn-sec" style="flex:1" data-cd="' + c.id + '"' + (ci === cats.length - 1 ? " disabled" : "") + ">↓ Descer</button></div>",
+        aoSalvar: o => salvar("categorias", o, c.id).then(recarregar),
+        aoApagar: doGrupo.length ? null : () => apagar("categorias", c.id).then(recarregar)
+      }));
+      doGrupo.forEach(r => g.appendChild(linhaRegistro({
+        r, tabela: "itens", vizinhos: doGrupo, foto: r.foto_url,
+        titulo: r.nome,
+        sub: '<span class="preco">' + esc((r.prefixo_preco ? r.prefixo_preco + " " : "") + brl(r.preco)) + "</span>" +
+             (r.preco_antigo ? ' <s style="opacity:.6">' + brl(r.preco_antigo) + "</s>" : "") + (r.detalhe ? " · " + esc(r.detalhe) : ""),
+        aoEditar: () => abrirFormulario({
+          titulo: "Editar item", campos: CAMPOS_ITEM(cats), dados: r, pasta: "cardapio",
+          aoSalvar: o => salvar("itens", o, r.id).then(recarregar),
+          aoApagar: () => apagar("itens", r.id).then(recarregar)
+        })
+      })));
+      if (!doGrupo.length) g.insertAdjacentHTML("beforeend", '<div class="vazio">Sem itens. Categoria vazia não aparece no site.</div>');
+      g.appendChild(botaoAdd("Adicionar em " + c.nome, () => abrirFormulario({
+        titulo: "Novo item", campos: CAMPOS_ITEM(cats), dados: { categoria_id: c.id, ativo: true }, pasta: "cardapio",
+        aoSalvar: o => salvar("itens", { ...o, ordem: proximaOrdem(itens.filter(i => i.categoria_id === o.categoria_id)) }).then(recarregar)
+      })));
+      main.appendChild(g);
+    });
+    // subir/descer categoria (botões dentro do formulário da categoria)
+    $("#modais").onclick = async e => {
+      const s = e.target.closest("[data-cs],[data-cd]"); if (!s || s.disabled) return;
+      const cid = s.dataset.cs || s.dataset.cd;
+      const i = cats.findIndex(c => c.id === cid); if (i < 0) return;
+      const j = s.hasAttribute("data-cs") ? i - 1 : i + 1;
+      try { await trocarOrdem("categorias", cats[i], cats[j]); $(".fundo-modal:last-child").remove(); toast("Ordem alterada"); recarregar(); } catch (err) { toast(traduzErro(err), true); }
+    };
+    main.insertAdjacentHTML("beforeend", '<p class="nota">Lembrete: o iFood não muda sozinho. Se mudar um preço aqui, mude também no iFood (e vice-versa).</p>');
+  },
+
+  /* ---------- COMBOS ---------- */
+  async combos(main) {
+    const cs = await lista("combos");
+    main.innerHTML = "";
+    const campos = [
+      { k: "nome", rotulo: "Nome do combo", obrig: true },
+      { k: "foto_url", rotulo: "Foto", tipo: "foto" },
+      { k: "descricao", rotulo: "O que vem no combo", tipo: "area", dica: "Ex.: Espiguinha (35cm) + Modata (25cm) + Coca-Cola 1,5l" },
+      { k: "preco", rotulo: "Preço", tipo: "preco", obrig: true },
+      { k: "preco_antigo", rotulo: "Preço antigo (promoção)", tipo: "preco", dica: "Aparece riscado. Deixe vazio se não tiver." },
+      { k: "tag", rotulo: "Etiqueta no canto da foto", dica: "Opcional. Ex.: Promo, 2 por 1, Novo" },
+      { k: "principal", rotulo: "Destaque grande (cartão vermelho)", tipo: "bool", dica: "Só um combo fica como destaque grande. Marcar este desmarca o anterior." },
+      { k: "lista", rotulo: "Itens com ✓ (um por linha)", tipo: "linhas", so: o => o.principal, dica: "Se deixar vazio, aparece a descrição." },
+      { k: "etiqueta", rotulo: "Etiqueta branca", so: o => o.principal, dica: "Ex.: Serve até 6 pessoas" },
+      { k: "carimbo", rotulo: "Selo amarelo sobre a foto", so: o => o.principal, dica: "Ex.: O queridinho do bairro" },
+      { k: "botao", rotulo: "Texto do botão", so: o => o.principal, dica: "Ex.: Pedir o Combo Camorim" },
+      { k: "ativo", rotulo: "Aparece no site", tipo: "bool", padrao: true }
+    ];
+    const gravar = async (o, id) => {
+      if (o.principal) { const { error } = await sb.from("combos").update({ principal: false }).neq("id", id || "00000000-0000-0000-0000-000000000000"); if (error) throw error; }
+      await salvar("combos", id ? o : { ...o, ordem: proximaOrdem(cs) }, id); recarregar();
+    };
+    const novo = () => abrirFormulario({ titulo: "Novo combo", campos, dados: { ativo: true }, pasta: "combos", aoSalvar: o => gravar(o) });
+    const btn = document.createElement("button"); btn.className = "btn btn-pri"; btn.innerHTML = ICO.mais + "Novo combo"; btn.onclick = novo;
+    main.appendChild(cabecalho("Combos", "O combo marcado como <b>destaque grande</b> aparece no cartão vermelho. Os outros aparecem em cartões menores, nesta ordem.", btn));
+    const g = grupo("Combos", cs.length + " no total");
+    if (!cs.length) g.insertAdjacentHTML("beforeend", '<div class="vazio">Nenhum combo ainda.</div>');
+    cs.forEach(r => g.appendChild(linhaRegistro({
+      r, tabela: "combos", vizinhos: cs, foto: r.foto_url, titulo: r.nome,
+      selos: (r.principal ? '<span class="selo ver">DESTAQUE</span>' : "") + (r.tag ? '<span class="selo ama">' + esc(r.tag) + "</span>" : ""),
+      sub: '<span class="preco">' + brl(r.preco) + "</span>" + (r.preco_antigo ? ' <s style="opacity:.6">' + brl(r.preco_antigo) + "</s>" : "") + (r.descricao ? " · " + esc(r.descricao) : ""),
+      aoEditar: () => abrirFormulario({ titulo: "Editar combo", campos, dados: r, pasta: "combos", aoSalvar: o => gravar(o, r.id), aoApagar: () => apagar("combos", r.id).then(recarregar) })
+    })));
+    g.appendChild(botaoAdd("Adicionar combo", novo));
+    main.appendChild(g);
+  },
+
+  /* ---------- DESTAQUES DO TOPO ---------- */
+  async destaques(main) {
+    const ds = await lista("destaques");
+    main.innerHTML = "";
+    const campos = [
+      { k: "foto_url", rotulo: "Foto da pizza", tipo: "foto", obrig: true, dica: "De preferência vista de cima. Ela aparece recortada em círculo." },
+      { k: "zoom", rotulo: "Zoom", tipo: "range", min: 1, max: 2.2, passo: .05, padrao: 1.2 },
+      { k: "posicao", rotulo: "Centro da foto", tipo: "select", padrao: "50% 50%", opcoes: [["50% 50%", "Meio"], ["35% 50%", "Mais à esquerda"], ["65% 50%", "Mais à direita"], ["50% 35%", "Mais para cima"], ["50% 65%", "Mais para baixo"]] },
+      { k: "titulo", rotulo: "Título no selo", obrig: true, dica: "Ex.: Pizza Média" },
+      { k: "subtitulo", rotulo: "Linha de baixo no selo", dica: "Ex.: 25cm · 6 fatias" },
+      { k: "preco", rotulo: "Preço no selo", tipo: "preco", dica: "Deixe vazio para não mostrar o selo de preço." },
+      { k: "link", rotulo: "Ao tocar no selo, vai para", tipo: "select", padrao: "#combos", opcoes: [["#combos", "Combos"], ["#cardapio", "Cardápio"], ["#horario", "Horário e endereço"]] },
+      { k: "ativo", rotulo: "Aparece no site", tipo: "bool", padrao: true }
+    ];
+    const extra = '<div class="prev-disco"><img data-pd alt="Prévia"></div>';
+    const preparar = (form, d) => {
+      const img = $("[data-pd]", form);
+      const pinta = o => { img.src = o.foto_url || "logo.webp"; img.style.transform = "scale(" + (o.zoom || 1.2) + ")"; img.style.objectPosition = o.posicao || "50% 50%"; };
+      pinta(d); form.addEventListener("mudou", e => pinta(e.detail));
+    };
+    const novo = () => preparar(abrirFormulario({ titulo: "Novo destaque", campos, extra, dados: { ativo: true, zoom: 1.2, posicao: "50% 50%", link: "#combos" }, pasta: "destaques",
+      aoSalvar: o => salvar("destaques", { ...o, ordem: proximaOrdem(ds) }).then(recarregar) }), { zoom: 1.2 });
+    const btn = document.createElement("button"); btn.className = "btn btn-pri"; btn.innerHTML = ICO.mais + "Novo destaque"; btn.onclick = novo;
+    main.appendChild(cabecalho("Destaques do topo", "São as pizzas que giram no topo do site, com o selo de preço. Eles trocam sozinhos a cada 5 segundos.", btn));
+    const g = grupo("Carrossel", ds.filter(d => d.ativo !== false).length + " aparecendo");
+    if (!ds.length) g.insertAdjacentHTML("beforeend", '<div class="vazio">Sem destaques: o site mostra as fotos padrão.</div>');
+    ds.forEach(r => g.appendChild(linhaRegistro({
+      r, tabela: "destaques", vizinhos: ds, foto: r.foto_url, titulo: r.titulo,
+      sub: (r.preco ? '<span class="preco">' + brl(r.preco) + "</span> · " : "") + esc(r.subtitulo || ""),
+      aoEditar: () => preparar(abrirFormulario({ titulo: "Editar destaque", campos, extra, dados: r, pasta: "destaques",
+        aoSalvar: o => salvar("destaques", o, r.id).then(recarregar), aoApagar: () => apagar("destaques", r.id).then(recarregar) }), r)
+    })));
+    g.appendChild(botaoAdd("Adicionar destaque", novo));
+    main.appendChild(g);
+  },
+
+  /* ---------- HORÁRIO ---------- */
+  async horario(main) {
+    const hs = await lista("horarios", "dia");
+    const NOMES = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
+    const por = Object.fromEntries(hs.map(h => [h.dia, h]));
+    main.innerHTML = "";
+    const salvarBt = document.createElement("button"); salvarBt.className = "btn btn-pri"; salvarBt.textContent = "Salvar horário";
+    main.appendChild(cabecalho("Horário", "O site usa isso para mostrar “Aberto agora” ou “Fechado”. Para fechar só num dia específico (feriado), use a aba <b>Avisos</b>.", salvarBt));
+    const g = grupo("Semana", "horário de Brasília");
+    [1, 2, 3, 4, 5, 6, 0].forEach(d => {
+      const h = por[d] || { dia: d, aberto: false };
+      const el = document.createElement("div"); el.className = "dia"; el.dataset.dia = d;
+      el.innerHTML = "<b>" + NOMES[d] + '</b><label class="interruptor" title="Abre neste dia"><input type="checkbox"' + (h.aberto ? " checked" : "") + '><span></span></label>' +
+        '<div class="horas' + (h.aberto ? "" : " oculto") + '"><input class="entrada" type="time" data-abre value="' + esc((h.abre || "19:00").slice(0, 5)) + '"> às <input class="entrada" type="time" data-fecha value="' + esc((h.fecha || "23:59").slice(0, 5)) + '"></div>' +
+        '<span class="fechado-txt' + (h.aberto ? " oculto" : "") + '">Fechado</span>';
+      const ck = $("input[type=checkbox]", el);
+      ck.onchange = () => { $(".horas", el).classList.toggle("oculto", !ck.checked); $(".fechado-txt", el).classList.toggle("oculto", ck.checked); };
+      g.appendChild(el);
+    });
+    main.appendChild(g);
+    salvarBt.onclick = async () => {
+      const linhas = $$(".dia", g).map(el => {
+        const aberto = $("input[type=checkbox]", el).checked;
+        return { dia: Number(el.dataset.dia), aberto, abre: aberto ? $("[data-abre]", el).value : null, fecha: aberto ? $("[data-fecha]", el).value : null };
+      });
+      const ruim = linhas.find(l => l.aberto && (!l.abre || !l.fecha));
+      if (ruim) return toast("Preencha abertura e fechamento de " + NOMES[ruim.dia], true);
+      salvarBt.disabled = true;
+      const { error } = await sb.from("horarios").upsert(linhas, { onConflict: "dia" });
+      salvarBt.disabled = false;
+      if (error) toast(traduzErro(error), true); else toast("Horário salvo!");
+    };
+  },
+
+  /* ---------- AVISOS ---------- */
+  async avisos(main) {
+    const as = await lista("avisos", "criado_em");
+    as.reverse();
+    main.innerHTML = "";
+    const campos = [
+      { k: "texto", rotulo: "Texto do aviso", tipo: "area", obrig: true, dica: "Aparece numa faixa logo abaixo do menu do site." },
+      { k: "tipo", rotulo: "Tipo", tipo: "select", padrao: "info", opcoes: [["info", "Informação (faixa escura)"], ["promo", "Promoção (faixa amarela)"], ["fechado", "Fechado hoje (faixa vermelha + site mostra “Fechado”)"]] },
+      { k: "inicio", rotulo: "Começa em", tipo: "data", dica: "Vazio = já começa" },
+      { k: "fim", rotulo: "Termina em", tipo: "data", dica: "Vazio = até você desligar" },
+      { k: "ativo", rotulo: "Ligado", tipo: "bool", padrao: true }
+    ];
+    const novo = () => abrirFormulario({ titulo: "Novo aviso", campos, dados: { ativo: true, tipo: "info" }, aoSalvar: o => salvar("avisos", o).then(recarregar) });
+    const btn = document.createElement("button"); btn.className = "btn btn-pri"; btn.innerHTML = ICO.mais + "Novo aviso"; btn.onclick = novo;
+    main.appendChild(cabecalho("Avisos", "Ex.: “Hoje fechamos às 22h”, “Fechado no feriado”, “Promoção de quarta”. Com datas, o aviso aparece e some sozinho.", btn));
+    const g = grupo("Avisos", "");
+    const hoje = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date());
+    const dataBR = d => d ? d.split("-").reverse().join("/") : "";
+    if (!as.length) g.insertAdjacentHTML("beforeend", '<div class="vazio">Nenhum aviso. O site fica sem faixa.</div>');
+    as.forEach(r => {
+      const valendo = r.ativo !== false && (!r.inicio || r.inicio <= hoje) && (!r.fim || r.fim >= hoje);
+      const tipo = { info: "Informação", promo: "Promoção", fechado: "Fechado" }[r.tipo];
+      g.appendChild(linhaRegistro({
+        r, tabela: "avisos", vizinhos: as, semOrdem: true, titulo: r.texto,
+        selos: '<span class="selo ' + (valendo ? "ver" : "cin") + '">' + (valendo ? "NO AR" : "FORA DO AR") + "</span>",
+        sub: tipo + (r.inicio || r.fim ? " · " + (r.inicio ? "de " + dataBR(r.inicio) : "") + (r.fim ? " até " + dataBR(r.fim) : "") : ""),
+        aoEditar: () => abrirFormulario({ titulo: "Editar aviso", campos, dados: r, aoSalvar: o => salvar("avisos", o, r.id).then(recarregar), aoApagar: () => apagar("avisos", r.id).then(recarregar) })
+      }));
+    });
+    g.appendChild(botaoAdd("Adicionar aviso", novo));
+    main.appendChild(g);
+  },
+
+  /* ---------- EQUIPE (só admin) ---------- */
+  async equipe(main) {
+    const eq = await lista("equipe", "criado_em");
+    main.innerHTML = "";
+    const campos = [
+      { k: "email", rotulo: "E-mail", tipo: "email", obrig: true },
+      { k: "nome", rotulo: "Nome", dica: "Como aparece no painel" },
+      { k: "papel", rotulo: "Permissão", tipo: "select", padrao: "editor", opcoes: [["editor", "Equipe – mexe no conteúdo"], ["admin", "Administradora – também gerencia a equipe"]] }
+    ];
+    const novo = () => abrirFormulario({ titulo: "Adicionar pessoa", campos, dados: { papel: "editor" },
+      aoSalvar: o => salvar("equipe", { ...o, email: o.email.toLowerCase() }).then(recarregar) });
+    const btn = document.createElement("button"); btn.className = "btn btn-pri"; btn.innerHTML = ICO.mais + "Adicionar pessoa"; btn.onclick = novo;
+    main.appendChild(cabecalho("Equipe", "Depois de adicionar, a pessoa abre este painel, toca em <b>Primeiro acesso</b> e cria a própria senha com o mesmo e-mail.", btn));
+    const g = grupo("Quem pode entrar", eq.length + (eq.length === 1 ? " pessoa" : " pessoas"));
+    eq.forEach(r => g.appendChild(linhaRegistro({
+      r: { ...r, id: r.email }, tabela: "equipe", vizinhos: eq, semOrdem: true, semAtivo: true, titulo: r.nome || r.email,
+      selos: '<span class="selo ' + (r.papel === "admin" ? "ver" : "cin") + '">' + (r.papel === "admin" ? "ADMIN" : "EQUIPE") + "</span>",
+      sub: esc(r.email) + (r.email === EU.email ? " · você" : ""),
+      aoEditar: () => abrirFormulario({ titulo: "Editar pessoa", campos: campos.map(c => c.k === "email" ? { ...c, dica: "Para trocar o e-mail, apague e adicione de novo." } : c), dados: r,
+        aoSalvar: o => salvar("equipe", { nome: o.nome, papel: o.papel }, r.email, "email").then(recarregar),
+        aoApagar: r.email === EU.email ? null : () => apagar("equipe", r.email, "email").then(recarregar) })
+    })));
+    g.appendChild(botaoAdd("Adicionar pessoa", novo));
+    main.appendChild(g);
+    main.insertAdjacentHTML("beforeend", '<p class="nota">Tirar alguém daqui bloqueia na hora: mesmo com senha, a pessoa não consegue mais mudar nada.</p>');
+  }
+};
+const CAMPOS_CAT = [
+  { k: "nome", rotulo: "Nome da categoria", obrig: true, dica: "Ex.: Pizzas salgadas, Pizzas doces, Esfihas" },
+  { k: "descricao", rotulo: "Frase abaixo do nome", dica: "Opcional. Ex.: Massa de longa fermentação, aberta na hora." },
+  { k: "ativo", rotulo: "Aparece no site", tipo: "bool", padrao: true }
+];
+
+/* ================= INÍCIO ================= */
+definirModo("entrar");
+if (/type=recovery/.test(location.hash)) definirModo("nova");
+entrarNoPainel();
+</script>
+</body>
+</html>

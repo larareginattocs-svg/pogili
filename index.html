@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#FBF5E8">
+
+<title>Pogili – Casa de Massas | Pizza artesanal no Camorim, Jacarepaguá</title>
+<link rel="canonical" href="https://pogili.onrender.com/">
+<meta name="robots" content="index, follow">
+<meta name="description" content="Pizza artesanal de massa de longa fermentação, aberta na hora: leve, borda crocante e fácil de digerir. Esfiha e doguinho de forno. Camorim, Jacarepaguá – RJ. Peça no iFood ou pelo WhatsApp.">
+
+<!-- Prévia no WhatsApp / redes sociais
+     ⚠️ TROQUE "https://pogili.onrender.com" pelo endereço final do site no Render -->
+<meta property="og:type" content="restaurant">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Pogili – Casa de Massas">
+<meta property="og:title" content="Pogili – Casa de Massas | Pizza artesanal no Camorim">
+<meta property="og:description" content="Massa de longa fermentação, aberta na hora. Leve, borda crocante e fácil de digerir. Peça no iFood ou pelo WhatsApp.">
+<meta property="og:url" content="https://pogili.onrender.com/">
+<meta property="og:image" content="https://pogili.onrender.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo da Pogili – Casa de Massas">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="preload" as="image" href="fotos/pizza-media.webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@500;600;700;800;900&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "Pogili – Casa de Massas",
+  "servesCuisine": ["Pizza", "Esfiha"],
+  "priceRange": "R$",
+  "url": "https://pogili.onrender.com/",
+  "image": "https://pogili.onrender.com/og-image.jpg",
+  "hasMenu": "https://pogili.onrender.com/#cardapio",
+  "acceptsReservations": false,
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Rua Jerônimo Cerqueira, 26",
+    "addressLocality": "Rio de Janeiro",
+    "addressRegion": "RJ",
+    "postalCode": "22780-100",
+    "addressCountry": "BR"
+  },
+  "sameAs": ["https://www.instagram.com/casademassaspogili"],
+  "openingHoursSpecification": [
+    {"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"19:07","closes":"23:59"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"19:20","closes":"23:59"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"19:30","closes":"23:59"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"18:30","closes":"23:59"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"19:00","closes":"23:59"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"19:00","closes":"23:10"}
+  ]
+}
+</script>
+
+<style>
+:root{
+  --creme:#F6F4F0;
+  --papel:#FFFFFF;
+  --trigo:#F1ECE3;
+  --vermelho:#C8231B;
+  --vermelho-escuro:#A11A13;
+  --verde:#1F7A3E;
+  --verde-escuro:#17602F;
+  --amarelo:#FFB800;
+  --amarelo-escuro:#E9A600;
+  --tinta:#1E1B18;
+  --tinta-suave:#6B645C;
+  --linha:#E8E3DA;
+  --sombra:0 1px 2px rgba(30,27,24,.05), 0 14px 34px -14px rgba(30,27,24,.22);
+  --raio:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{
+  font-family:"Nunito Sans",system-ui,sans-serif;
+  color:var(--tinta);
+  background:var(--creme);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+
+/* faixa Itália */
+.italia{height:6px;background:linear-gradient(90deg,var(--verde) 0 33.33%,#fff 33.33% 66.66%,var(--vermelho) 66.66%)}
+
+/* toalha xadrez */
+.xadrez{
+  height:22px;
+  background-color:#fff;
+  background-image:
+    linear-gradient(90deg,rgba(179,38,30,.55) 50%,transparent 50%),
+    linear-gradient(rgba(179,38,30,.55) 50%,transparent 50%);
+  background-size:22px 22px;
+  opacity:.9;
+}
+
+/* topo fixo */
+header.topo{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--linha);
+}
+.topo .wrap{display:flex;align-items:center;gap:14px;height:64px}
+.topo .marca{display:flex;align-items:center;gap:10px;text-decoration:none}
+.topo .marca img{width:44px;height:44px}
+.topo .marca span{font-family:"Lobster",cursive;font-size:1.6rem;color:var(--vermelho);line-height:1}
+.topo nav{display:flex;gap:4px;margin-left:auto}
+.topo nav a{text-decoration:none;font-family:"Poppins",sans-serif;font-weight:500;font-size:.9rem;padding:8px 12px;color:var(--tinta);position:relative}
+.topo nav a::after{content:"";position:absolute;left:50%;bottom:0;width:5px;height:5px;border-radius:50%;background:var(--vermelho);transform:translateX(-50%) scale(0);transition:transform .2s}
+.topo nav a:hover{color:var(--vermelho)}
+.topo nav a:hover::after,.topo nav a.ativa::after{transform:translateX(-50%) scale(1)}
+.topo nav a.ativa{color:var(--vermelho)}
+.topo .redondo{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--vermelho);color:#fff;
+  box-shadow:0 6px 16px -6px rgba(200,35,27,.7);transition:transform .2s}
+.topo .redondo:hover{transform:scale(1.08)}
+.topo .redondo svg{width:20px;height:20px}
+@media (max-width:820px){.topo nav{display:none}}
+
+/* status aberto/fechado */
+.status{
+  font-family:"Nunito Sans",system-ui,sans-serif;
+  display:inline-flex;align-items:center;gap:8px;
+  font-weight:800;font-size:.85rem;
+  padding:6px 12px;border-radius:999px;
+  background:#EEE6D6;color:var(--tinta-suave);white-space:nowrap;
+}
+.status::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.status.aberto{background:#DDEFE2;color:var(--verde)}
+.status.aberto::before{box-shadow:0 0 0 0 rgba(31,107,58,.6);animation:pulso 1.8s infinite}
+.status.fechado{background:#F6DEDB;color:var(--vermelho)}
+@keyframes pulso{70%{box-shadow:0 0 0 8px rgba(31,107,58,0)}100%{box-shadow:0 0 0 0 rgba(31,107,58,0)}}
+.topo .status{margin-left:auto}
+@media (max-width:420px){.topo .status{font-size:.74rem;padding:5px 10px}}
+@media (min-width:821px){.topo .status{margin-left:8px}}
+
+/* HERO */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(circle at 78% 30%,#fff 0,transparent 45%),
+    linear-gradient(180deg,#F3F1EC 0%,#ECE8E1 100%);
+  padding:24px 0 40px;
+}
+.hero::after{ /* textura leve */
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.hero-palco{position:relative;z-index:1;display:grid;gap:10px;align-items:center;width:min(1240px,100%);margin:0 auto}
+.hero-pizza{position:relative;width:min(88vw,520px);margin:0 auto;aspect-ratio:1;justify-self:center}
+.hero-pizza .tabua{position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 40% 35%,#4a3a2e,#2a201a 70%);
+  box-shadow:0 40px 70px -25px rgba(30,20,10,.6);transform:translate(4%,3%)}
+.disco{position:absolute;inset:4%;border-radius:50%;overflow:hidden;animation:giro 80s linear infinite;
+  box-shadow:inset 0 0 0 6px rgba(255,255,255,.08)}
+@keyframes giro{to{transform:rotate(360deg)}}
+.disco img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.15) rotate(-25deg);
+  transition:opacity .9s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.disco img.ativo{opacity:1;transform:scale(var(--z,1.05)) rotate(0)}
+.deco{position:absolute;z-index:2;pointer-events:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.18));animation:flutua 6s ease-in-out infinite}
+.deco svg{width:100%;height:100%;display:block}
+@keyframes flutua{50%{transform:translateY(-12px) rotate(var(--r,8deg))}}
+.d1{width:13%;top:-2%;right:6%;--r:18deg}
+.d2{width:11%;top:22%;right:-6%;animation-delay:-2s}
+.d3{width:9%;bottom:6%;right:2%;animation-delay:-4s;--r:-14deg}
+.d4{width:12%;bottom:-3%;left:30%;animation-delay:-1s}
+.d5{width:10%;top:6%;left:4%;animation-delay:-3s;--r:-10deg}
+.etiqueta-preco{
+  position:absolute;z-index:3;right:-2%;bottom:16%;
+  display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;
+  padding:12px 16px 12px 18px;border-radius:18px;
+  background:linear-gradient(135deg,rgba(200,35,27,.78),rgba(161,26,19,.72));
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.35);box-shadow:0 18px 40px -12px rgba(120,20,10,.6);
+  transition:transform .25s;
+}
+.etiqueta-preco:hover{transform:translateY(-3px)}
+.etiqueta-preco .v{font-family:"Poppins",sans-serif;font-weight:800;font-size:1.7rem;line-height:1;white-space:nowrap}
+.etiqueta-preco .v small{font-size:.55em;font-weight:700;opacity:.9;margin-right:2px}
+.etiqueta-preco .t{font-family:"Poppins",sans-serif;font-weight:700;font-size:.92rem;line-height:1.15;padding-left:12px;border-left:1px solid rgba(255,255,255,.45)}
+.etiqueta-preco .t small{display:block;font-weight:500;font-size:.78rem;opacity:.9;margin-top:2px}
+@media (max-width:959px){
+  .etiqueta-preco{right:0;bottom:4%;padding:9px 12px;gap:9px;border-radius:14px}
+  .etiqueta-preco .v{font-size:1.35rem}.etiqueta-preco .t{font-size:.8rem;padding-left:9px}
+  .topo .status{display:none}
+  .topo .redondo{margin-left:auto}
+}
+.etiqueta-preco.troca{animation:pisca .5s ease}
+@keyframes pisca{from{opacity:0;transform:translateY(10px)}}
+
+.hero-texto{text-align:center;padding:0 20px;position:relative}
+.olho{display:inline-flex;align-items:center;gap:10px;font-family:"Poppins",sans-serif;font-weight:600;font-size:.78rem;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--tinta-suave)}
+.olho::before{content:"";width:28px;height:9px;border-radius:2px;
+  background:linear-gradient(90deg,var(--verde) 0 33.33%,#fff 33.33% 66.66%,var(--vermelho) 66.66%);box-shadow:0 0 0 1px var(--linha)}
+.hero h1{font-family:"Poppins",sans-serif;line-height:.9;margin:14px 0 12px;letter-spacing:-.03em}
+.hero h1 .l1{display:block;color:var(--vermelho);font-weight:800;font-size:clamp(2.1rem,7vw,3.6rem);letter-spacing:-.02em}
+.hero h1 .l2{display:block;color:var(--tinta);font-weight:900;font-size:clamp(4.6rem,17vw,8.6rem)}
+.hero .sub{font-family:"Poppins",sans-serif;font-weight:600;font-size:clamp(1.05rem,3.2vw,1.35rem);color:var(--tinta);margin-bottom:10px}
+.hero p.lead{font-size:1.02rem;color:var(--tinta-suave);max-width:42ch;margin:0 auto 24px}
+.hero-info{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center;margin-top:18px;font-size:.9rem;color:var(--tinta-suave)}
+.hero-info b{color:#E0A100}
+.controles{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:22px}
+.pontos{display:flex;gap:8px}
+.pontos button{width:10px;height:10px;border-radius:50%;border:0;padding:0;cursor:pointer;background:#CFC8BD;transition:.25s}
+.pontos button.ativo{background:var(--vermelho);box-shadow:0 0 0 4px rgba(200,35,27,.18)}
+.setas{display:flex;gap:8px}
+.setas button{width:38px;height:38px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;
+  background:#D9D3C9;color:#fff;transition:.2s}
+.setas button:last-child{background:var(--vermelho)}
+.setas button:hover{transform:scale(1.08)}
+.setas svg{width:18px;height:18px}
+
+@media (min-width:960px){
+  .hero{padding:10px 0 30px}
+  .hero-palco{grid-template-columns:1.05fr .95fr;min-height:600px}
+  .hero-pizza{width:600px;max-width:none;justify-self:start;margin-left:-120px}
+  .hero-texto{text-align:right;padding:0 48px 0 0}
+  .hero .sub{max-width:none;white-space:nowrap}
+  .hero p.lead{margin-right:0}
+  .hero .botoes,.hero-info,.controles{justify-content:flex-end}
+  .etiqueta-preco{right:4%;bottom:14%}
+}
+
+.botoes{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  text-decoration:none;font-family:"Poppins",sans-serif;font-weight:600;font-size:1rem;
+  padding:15px 28px;border-radius:999px;min-width:210px;
+  transition:transform .15s ease,box-shadow .15s ease,background .15s;
+  box-shadow:0 10px 24px -12px rgba(0,0,0,.45);
+}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-ifood{background:var(--amarelo);color:var(--tinta)}
+.btn-ifood:hover{background:var(--amarelo-escuro)}
+.btn-whats{background:var(--verde);color:#fff}
+.btn-whats:hover{background:var(--verde-escuro)}
+
+/* A MASSA */
+.massa{
+  background:var(--tinta);color:#F3E6CF;padding:44px 0;position:relative;
+}
+.massa::before,.massa::after{content:"";position:absolute;left:0;right:0;height:10px;
+  background:linear-gradient(90deg,var(--verde) 0 33.33%,#fff 33.33% 66.66%,var(--vermelho) 66.66%)}
+.massa::before{top:0}.massa::after{bottom:0}
+.massa-grade{display:grid;gap:28px}
+@media (min-width:760px){.massa-grade{grid-template-columns:repeat(3,1fr);gap:36px}}
+.passo{display:grid;grid-template-columns:56px 1fr;column-gap:16px;align-items:start}
+.passo .icone{grid-row:span 2;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,184,0,.12);border:1.5px solid rgba(255,184,0,.45);color:var(--amarelo)}
+.passo .icone svg{width:30px;height:30px}
+.passo h3{font-family:"Poppins",system-ui,sans-serif;font-size:1.3rem;color:#fff;line-height:1.2}
+.passo p{font-size:.95rem;opacity:.85;margin-top:4px}
+
+/* seções */
+section{padding:64px 0}
+.titulo-secao{text-align:center;margin-bottom:34px}
+.titulo-secao .script{font-family:"Poppins",sans-serif;font-weight:700;color:var(--vermelho);font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;display:block;margin-bottom:6px}
+.titulo-secao h2::after{content:"";display:block;width:64px;height:4px;margin:14px auto 0;border-radius:4px;
+  background:linear-gradient(90deg,var(--verde) 0 33.33%,var(--linha) 33.33% 66.66%,var(--vermelho) 66.66%)}
+.titulo-secao h2{font-family:"Poppins",system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;font-size:clamp(2rem,5vw,3rem);line-height:1.1}
+.titulo-secao p{color:var(--tinta-suave);margin-top:8px}
+
+/* COMBOS */
+#combos{background:#fff}
+.destaque{
+  position:relative;display:grid;grid-template-columns:1fr;gap:0;
+  background:var(--vermelho);color:#fff;border-radius:24px;overflow:hidden;
+  box-shadow:var(--sombra);margin-bottom:26px;
+}
+.destaque .faixa{
+  position:relative;align-content:end;justify-items:start;padding:18px;
+  background:url(fotos/combo-camorim.webp) center/cover no-repeat;
+  min-height:240px !important;
+}
+.destaque .faixa-xadrez{
+  background-color:#fff;
+  background-image:
+    linear-gradient(90deg,rgba(179,38,30,.6) 50%,transparent 50%),
+    linear-gradient(rgba(179,38,30,.6) 50%,transparent 50%);
+  background-size:28px 28px;
+  min-height:120px;display:grid;place-items:center;
+}
+.destaque .faixa .carimbo{
+  background:var(--amarelo);color:var(--tinta);border:0;
+  font-family:"Poppins",sans-serif;font-weight:800;font-size:1rem;padding:10px 18px;border-radius:999px;transform:rotate(-3deg);
+  box-shadow:0 6px 0 rgba(0,0,0,.12);
+}
+.destaque .conteudo{padding:28px 26px 30px}
+.destaque .etiqueta{display:inline-block;background:#fff;color:var(--vermelho);font-weight:800;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:6px}
+.destaque h3{font-family:"Poppins",system-ui,sans-serif;font-size:2.2rem;margin:12px 0 6px}
+.destaque ul{list-style:none;margin:12px 0 18px;display:grid;gap:8px}
+.destaque li{display:flex;gap:10px;align-items:flex-start;font-size:1.05rem}
+.destaque li::before{content:"✓";font-weight:900;color:#FFD9A0}
+.destaque .preco{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.destaque .preco .de{text-decoration:line-through;opacity:.75;font-size:1.05rem}
+.destaque .preco .por{font-size:2.4rem;font-weight:800;line-height:1}
+.destaque .btn{background:var(--amarelo);color:var(--tinta);min-width:0}
+.destaque .btn:hover{background:var(--amarelo-escuro)}
+@media (min-width:760px){
+  .destaque{grid-template-columns:0.9fr 1.1fr}
+  .destaque .faixa{min-height:100%}
+  .destaque .conteudo{padding:40px 40px 40px}
+}
+
+.grade-combos{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.combo{
+  transition:transform .2s ease,box-shadow .2s ease;
+  background:#fff;border:1px solid var(--linha);border-radius:var(--raio);overflow:hidden;
+  padding:0 22px 22px;display:flex;flex-direction:column;gap:6px;position:relative;
+}
+.combo .foto{margin:0 -22px 12px;aspect-ratio:4/3;object-fit:cover;width:calc(100% + 44px);height:auto;max-width:none}
+.combo:hover{transform:translateY(-4px);box-shadow:var(--sombra)}
+.combo .foto{transition:transform .4s ease}
+.combo:hover .foto{transform:scale(1.04)}
+.combo h3{font-family:"Poppins",system-ui,sans-serif;font-size:1.15rem;line-height:1.25}
+.combo p{color:var(--tinta-suave);font-size:.97rem;flex:1}
+.combo .valor{display:flex;align-items:baseline;gap:10px;margin-top:10px}
+.combo .valor strong{font-size:1.3rem;color:var(--vermelho);font-weight:800;white-space:nowrap}
+.combo .valor s{color:var(--tinta-suave);font-size:.85rem;white-space:nowrap}
+.combo .tag{position:absolute;top:12px;right:12px;box-shadow:0 2px 6px rgba(0,0,0,.25);background:var(--verde);color:#fff;font-weight:800;font-size:.72rem;padding:4px 8px;border-radius:6px;letter-spacing:.04em}
+
+/* CARDÁPIO */
+.abas{
+  position:sticky;top:64px;z-index:20;
+  display:flex;gap:8px;overflow-x:auto;padding:12px 2px;margin-bottom:18px;
+  background:var(--creme);scrollbar-width:none;
+}
+.abas::-webkit-scrollbar{display:none}
+.abas a{
+  flex:none;text-decoration:none;font-weight:800;font-size:.93rem;
+  padding:9px 16px;border-radius:999px;border:2px solid var(--linha);background:var(--papel);
+}
+.abas a:hover,.abas a.ativa{background:var(--tinta);color:var(--creme);border-color:var(--tinta)}
+
+.menu-grade{display:grid;gap:22px}
+@media (min-width:860px){.menu-grade{grid-template-columns:1fr 1fr}}
+.cartao-menu{
+  background:var(--papel);border-radius:var(--raio);box-shadow:var(--sombra);
+  padding:26px 22px 22px;border-top:6px solid var(--vermelho);
+}
+.cartao-menu:nth-child(2){border-top-color:var(--verde)}
+.cartao-menu h3{font-family:"Poppins",system-ui,sans-serif;font-size:1.6rem;margin-bottom:4px}
+.cartao-menu .sub{color:var(--tinta-suave);font-size:.93rem;margin-bottom:12px}
+.item{padding:13px 0;border-bottom:1px dashed var(--linha)}
+.item:last-child{border-bottom:0}
+.item .linha{display:flex;align-items:baseline;gap:8px}
+.item .nome{font-weight:800;font-size:1.04rem}
+.item .pontos{flex:1;border-bottom:2px dotted #D8C6A2;transform:translateY(-4px);min-width:16px}
+.item .preco{font-weight:800;white-space:nowrap;color:var(--vermelho)}
+.item .preco s{color:var(--tinta-suave);font-weight:600;font-size:.85rem;margin-right:6px}
+.item.com-foto{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:center}
+.item.com-foto > img{width:76px;height:76px;border-radius:12px;object-fit:cover}
+.item .desc{color:var(--tinta-suave);font-size:.92rem;margin-top:2px}
+body:not(.revisao) .preencher{display:none !important}
+.preencher{
+  margin-top:14px;padding:14px;border:2px dashed var(--vermelho);border-radius:12px;
+  background:#FFF4F2;color:var(--vermelho-escuro);font-size:.92rem;font-weight:700;
+}
+.obs-menu{text-align:center;color:var(--tinta-suave);font-size:.9rem;margin-top:22px}
+
+/* FOTOS */
+#fotos{background:#fff}
+.galeria{display:grid;gap:10px;grid-template-columns:repeat(2,1fr)}
+@media (min-width:760px){.galeria{gap:14px}}
+.galeria figure{
+  aspect-ratio:1;border-radius:14px;overflow:hidden;position:relative;
+  background:
+    var(--trigo);
+  display:grid;place-items:center;
+}
+.galeria figure img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.galeria figure:hover img{transform:scale(1.06)}
+.galeria figure:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+@media (min-width:760px){.galeria{grid-template-columns:repeat(4,1fr)}}
+.galeria figure figcaption{
+  font-weight:800;font-size:.85rem;color:var(--tinta-suave);text-align:center;padding:10px;
+  background:rgba(255,253,247,.9);border-radius:10px;
+}
+.centro{text-align:center;margin-top:26px}
+
+/* HORÁRIO + LOCAL */
+.duas-col{display:grid;gap:22px}
+@media (min-width:860px){.duas-col{grid-template-columns:0.85fr 1.15fr;align-items:start}}
+.cartao{background:var(--papel);border-radius:var(--raio);box-shadow:var(--sombra);padding:26px 22px}
+.cartao h3{font-family:"Poppins",system-ui,sans-serif;font-size:1.5rem;margin-bottom:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.horarios{width:100%;border-collapse:collapse}
+.horarios td{padding:11px 6px;border-bottom:1px dashed var(--linha);font-size:1.02rem}
+.horarios td:last-child{text-align:right;font-weight:700}
+.horarios tr:last-child td{border-bottom:0}
+.horarios tr.hoje td{background:var(--trigo);font-weight:800}
+.horarios tr.hoje td:first-child{border-radius:10px 0 0 10px}
+.horarios tr.hoje td:last-child{border-radius:0 10px 10px 0}
+.horarios .fech{color:var(--tinta-suave);font-weight:600}
+.nota{font-size:.86rem;color:var(--tinta-suave);margin-top:12px}
+
+.pagamento{margin-top:22px;padding-top:18px;border-top:1px solid var(--linha)}
+.pagamento h4{font-size:1rem;margin-bottom:6px}
+.formas{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.formas li{background:var(--creme);border:1.5px solid var(--linha);border-radius:999px;padding:5px 12px;font-weight:700;font-size:.88rem;color:var(--tinta)}
+.pagamento p{font-size:.94rem;color:var(--tinta-suave)}
+
+.mapa{border-radius:14px;overflow:hidden;border:1px solid var(--linha);aspect-ratio:4/3;background:var(--trigo)}
+.mapa iframe{width:100%;height:100%;border:0;display:block}
+.endereco{font-size:1.05rem;margin:4px 0 16px}
+.endereco strong{display:block;font-size:1.12rem}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.acoes{display:grid !important;grid-template-columns:1fr 1fr;gap:10px}
+.acoes .btn{min-width:0;font-size:.95rem;padding:13px 14px;white-space:nowrap}
+.btn-insta{background:linear-gradient(45deg,#F2A93B,#D6336C 55%,#7B3FBF);color:#fff}
+
+/* FEIRA CARIÔ */
+.feira{
+  display:flex;align-items:center;gap:22px;flex-wrap:wrap;justify-content:center;text-align:center;
+  background:var(--verde);color:#fff;border-radius:24px;padding:28px 24px;box-shadow:var(--sombra);
+}
+.feira .selo-feira{
+  width:112px;height:112px;border-radius:50%;flex:none;
+  background:var(--creme);color:var(--verde);border:4px double var(--verde);
+  outline:3px solid var(--creme);
+  display:grid;place-items:center;text-align:center;line-height:1.05;
+  font-weight:800;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;transform:rotate(-6deg);
+}
+.feira .selo-feira b{font-family:"Lobster",cursive;font-size:1.35rem;text-transform:none;letter-spacing:0;color:var(--vermelho);display:block;margin:2px 0}
+.feira .texto{max-width:52ch}
+.feira h3{font-family:"Poppins",system-ui,sans-serif;font-size:1.6rem}
+.feira p{opacity:.92}
+@media (min-width:760px){.feira{text-align:left;flex-wrap:nowrap;justify-content:flex-start;padding:30px 36px}}
+
+/* rodapé */
+footer{background:var(--tinta);color:#EADBC4;padding:40px 0 110px;text-align:center;font-size:.92rem}
+footer img{width:84px;margin:0 auto 12px}
+footer a{color:#fff}
+footer .redes{margin:10px 0 14px;display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-weight:700}
+@media (min-width:760px){footer{padding-bottom:40px}}
+
+/* barra fixa no celular */
+.barra-celular{
+  position:fixed;left:0;right:0;bottom:0;z-index:60;
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(255,253,247,.97);border-top:1px solid var(--linha);
+  box-shadow:0 -6px 20px rgba(58,36,24,.12);
+}
+.barra-celular .btn{min-width:0;padding:13px 10px;font-size:.98rem;border-radius:12px}
+@media (min-width:760px){.barra-celular{display:none}}
+
+/* ===== CONTEÚDO DO PAINEL ===== */
+.menu-colunas{columns:2 380px;column-gap:22px}
+.menu-colunas .cartao-menu{break-inside:avoid;margin-bottom:22px;display:block}
+.menu-colunas .cartao-menu:nth-child(3n+2){border-top-color:var(--verde)}
+.menu-colunas .cartao-menu:nth-child(3n){border-top-color:var(--tinta)}
+.destaque .desc-destaque{margin:12px 0 18px;font-size:1.05rem;opacity:.95}
+.avisos:empty{display:none}
+.avisos .aviso-faixa{display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;
+  padding:11px 18px;font-family:"Poppins",sans-serif;font-weight:600;font-size:.92rem;color:#fff;background:var(--tinta)}
+.avisos .aviso-faixa.promo{background:var(--amarelo);color:var(--tinta)}
+.avisos .aviso-faixa.fechado{background:var(--vermelho)}
+.avisos .aviso-faixa::before{content:"ℹ";font-weight:800}
+.avisos .aviso-faixa.promo::before{content:"★"}
+.avisos .aviso-faixa.fechado::before{content:"!";width:20px;height:20px;border-radius:50%;background:#fff;color:var(--vermelho);display:grid;place-items:center;font-size:.8rem}
+
+/* ===== INTERAÇÕES ===== */
+header.topo{transition:box-shadow .25s}
+header.topo.rolou{box-shadow:0 6px 20px -10px rgba(58,36,24,.35)}
+
+.revela{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.revela.visivel{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.revela{opacity:1;transform:none;transition:none}.hero-foto::before{animation:none}}
+
+.clicavel{cursor:pointer}
+.combo .ver,.destaque .ver{font-weight:800;font-size:.9rem;color:var(--verde);margin-top:6px;display:inline-flex;gap:6px;align-items:center}
+.combo .ver::after{content:"→";transition:transform .2s}
+.combo:hover .ver::after{transform:translateX(4px)}
+.item.com-foto{border-radius:12px;transition:background .2s;padding-inline:6px;margin-inline:-6px}
+.item.com-foto:hover{background:var(--creme)}
+.item.com-foto > img{transition:transform .25s}
+.item.com-foto:hover > img{transform:scale(1.07) rotate(-2deg)}
+.galeria figure{cursor:zoom-in}
+.galeria figure::after{content:"＋";position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;
+  background:rgba(255,253,247,.92);color:var(--vermelho);display:grid;place-items:center;font-weight:900;
+  opacity:0;transform:scale(.7);transition:.2s}
+.galeria figure:hover::after{opacity:1;transform:none}
+
+/* janela do produto */
+.janela{position:fixed;inset:0;z-index:100;display:none;align-items:flex-end;justify-content:center;
+  background:rgba(30,18,10,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.janela.aberta{display:flex;animation:aparece .2s ease}
+@keyframes aparece{from{opacity:0}}
+.janela .caixa{background:var(--papel);width:min(520px,100%);max-height:92vh;overflow:auto;
+  border-radius:24px 24px 0 0;animation:sobe .3s cubic-bezier(.2,.8,.2,1);position:relative}
+@keyframes sobe{from{transform:translateY(60px);opacity:.4}}
+@media (min-width:700px){.janela{align-items:center}.janela .caixa{border-radius:24px}}
+.janela .caixa > img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.janela .corpo{padding:22px 22px 26px}
+.janela h3{font-family:"Poppins",system-ui,sans-serif;font-size:1.7rem;line-height:1.15}
+.janela .det{color:var(--tinta-suave);margin:8px 0 14px}
+.janela .vl{font-size:1.7rem;font-weight:800;color:var(--vermelho);margin-bottom:18px}
+.janela .vl s{font-size:1rem;color:var(--tinta-suave);font-weight:600;margin-left:8px}
+.janela .botoes .btn{flex:1 1 200px;min-width:0}
+.fechar{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;cursor:pointer;
+  background:rgba(255,253,247,.95);color:var(--tinta);font-size:1.4rem;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.2);z-index:2}
+
+/* galeria ampliada */
+.lupa{position:fixed;inset:0;z-index:110;background:rgba(20,12,6,.92);display:none;align-items:center;justify-content:center}
+.lupa.aberta{display:flex;animation:aparece .2s}
+.lupa img{max-width:min(92vw,1000px);max-height:82vh;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.5);transition:opacity .2s}
+.lupa .seta{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;cursor:pointer;
+  background:rgba(255,253,247,.9);font-size:1.5rem;font-weight:900;color:var(--tinta)}
+.lupa .ant{left:14px}.lupa .prox{right:14px}
+.lupa .legenda{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#F3E6CF;font-weight:700}
+.lupa .fechar{top:16px;right:16px}
+
+body.modal .barra-celular{display:none}
+body.sem-whats .js-whats, body.sem-whats #jn-whats{display:none !important}
+body.sem-whats .barra-celular{grid-template-columns:1fr}
+/* aviso */
+.aviso{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);z-index:120;
+  background:var(--tinta);color:#fff;font-weight:700;padding:12px 18px;border-radius:999px;
+  opacity:0;pointer-events:none;transition:.25s;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.aviso.mostra{opacity:1;transform:translate(-50%,0)}
+@media (min-width:760px){.aviso{bottom:30px}}
+
+.btn-linha{background:transparent;color:var(--tinta);border:2px solid var(--linha);box-shadow:none;cursor:pointer;font-family:inherit}
+.btn-linha:hover{border-color:var(--tinta);background:#fff}
+
+.oculto-visual{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+
+<div class="italia" aria-hidden="true"></div>
+
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="#inicio" aria-label="Pogili – início">
+      <img src="logo.webp" alt="" width="44" height="44">
+      <span>Pogili</span>
+    </a>
+    <nav aria-label="Seções">
+      <a href="#combos">Combos</a>
+      <a href="#cardapio">Cardápio</a>
+      <a href="#fotos">Fotos</a>
+      <a href="#horario">Horário</a>
+      <a href="#onde">Onde estamos</a>
+    </nav>
+    <span class="status js-status" role="status">Verificando…</span>
+    <a class="redondo js-whats" href="#" target="_blank" rel="noopener" aria-label="Pedir pelo WhatsApp">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3C5.5.3.3 5.5.3 12c0 2.1.5 4.1 1.6 5.9L.2 23.8l6.1-1.6c1.7.9 3.7 1.4 5.7 1.4 6.5 0 11.7-5.2 11.7-11.7S18.5.3 12 .3zm5.5 14.1c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
+    </a>
+  </div>
+</header>
+
+<div id="avisos" class="avisos" aria-live="polite"></div>
+
+<main id="inicio">
+
+  <!-- ============ TOPO / HERO ============ -->
+  <section class="hero">
+    <div class="hero-palco">
+      <div class="hero-pizza">
+        <div class="tabua" aria-hidden="true"></div>
+        <div class="disco">
+          <img class="ativo" src="fotos/pizza-media.webp" alt="Pizza Média da Pogili" style="--z:1.3" width="800" height="600" fetchpriority="high">
+          <img src="fotos/combo-solteiro.webp" alt="Pizza Modata do Combo Solteiro" style="--z:1.5;object-position:36% 52%" width="800" height="600" decoding="async">
+          <img src="fotos/combo-compre-2-pague-1.webp" alt="Pizza do combo Compre 2 e pague 1" style="--z:1.35;object-position:50% 58%" width="800" height="600" decoding="async">
+        </div>
+        <span class="deco d1" aria-hidden="true"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="#C8231B"/><circle cx="30" cy="30" r="23" fill="#E8412F"/><g fill="#FFC9B0"><ellipse cx="30" cy="17" rx="3" ry="5"/><ellipse cx="30" cy="43" rx="3" ry="5"/><ellipse cx="17" cy="30" rx="5" ry="3"/><ellipse cx="43" cy="30" rx="5" ry="3"/></g><circle cx="30" cy="30" r="5" fill="#F7735E"/></svg></span>
+        <span class="deco d2" aria-hidden="true"><svg viewBox="0 0 60 60"><path d="M8 52C10 26 28 8 54 6c-2 26-20 44-46 46z" fill="#2E8B3E"/><path d="M8 52C22 38 36 24 50 10" stroke="#1E6A2C" stroke-width="2.5" fill="none"/></svg></span>
+        <span class="deco d3" aria-hidden="true"><svg viewBox="0 0 60 60"><ellipse cx="30" cy="30" rx="24" ry="20" fill="#2B2B26"/><ellipse cx="30" cy="30" rx="9" ry="7" fill="#7A2E2A"/><ellipse cx="22" cy="22" rx="6" ry="3" fill="#fff" opacity=".25"/></svg></span>
+        <span class="deco d4" aria-hidden="true" style="transform:rotate(120deg)"><svg viewBox="0 0 60 60"><path d="M8 52C10 26 28 8 54 6c-2 26-20 44-46 46z" fill="#3A9A48"/><path d="M8 52C22 38 36 24 50 10" stroke="#24702F" stroke-width="2.5" fill="none"/></svg></span>
+        <span class="deco d5" aria-hidden="true"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="#C8231B"/><circle cx="30" cy="30" r="23" fill="#E8412F"/><g fill="#FFC9B0"><ellipse cx="30" cy="17" rx="3" ry="5"/><ellipse cx="30" cy="43" rx="3" ry="5"/><ellipse cx="17" cy="30" rx="5" ry="3"/><ellipse cx="43" cy="30" rx="5" ry="3"/></g><circle cx="30" cy="30" r="5" fill="#F7735E"/></svg></span>
+        <a class="etiqueta-preco" href="#combos" id="etiqueta">
+          <span class="v"><small>R$</small>36,90</span>
+          <span class="t">Pizza Média<small>25cm · 6 fatias</small></span>
+        </a>
+      </div>
+
+      <div class="hero-texto">
+        <div class="olho">Camorim · Jacarepaguá</div>
+        <h1><span class="l1">Artesanal</span><span class="l2">Pizza</span></h1>
+        <p class="sub">Massa de longa fermentação, aberta na hora.</p>
+        <p class="lead">Leve, com borda crocante e fácil de digerir. Feita com ingredientes selecionados.</p>
+      <div class="botoes">
+        <a class="btn btn-ifood js-ifood" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          Pedir no iFood
+        </a>
+        <a class="btn btn-whats js-whats" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.3-18.1C18.1 1.5 15.1.3 12 .3 5.5.3.3 5.5.3 12c0 2.1.5 4.1 1.6 5.9L.2 23.8l6.1-1.6c1.7.9 3.7 1.4 5.7 1.4 6.5 0 11.7-5.2 11.7-11.7 0-3.1-1.2-6.1-3.4-8.2z"/></svg>
+          Pedir pelo WhatsApp
+        </a>
+      </div>
+
+        <div class="hero-info">
+          <span class="status js-status" role="status">Verificando…</span>
+          <span class="nota-ifood"><b>★ 4,4</b> no iFood · pedido mínimo R$ 20</span>
+        </div>
+        <div class="controles">
+          <div class="pontos" role="tablist" aria-label="Destaques"></div>
+          <div class="setas">
+            <button type="button" id="h-ant" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <button type="button" id="h-prox" aria-label="Próximo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ A MASSA ============ -->
+  <section class="massa" aria-label="Nossa massa">
+    <div class="wrap massa-grade">
+      <div class="passo">
+        <div class="icone" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="26" r="16"/><path d="M24 16v10l7 4"/><path d="M19 4h10"/><path d="M24 4v6"/></svg>
+        </div>
+        <h3>Longa fermentação</h3>
+        <p>A massa descansa sem pressa. Fica leve e fácil de digerir.</p>
+      </div>
+      <div class="passo">
+        <div class="icone" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="11" stroke-dasharray="3 4"/><path d="M8 40 40 8"/></svg>
+        </div>
+        <h3>Aberta na hora</h3>
+        <p>Cada pizza é aberta no momento do pedido, com borda crocante.</p>
+      </div>
+      <div class="passo">
+        <div class="icone" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 42c-8-6-12-13-12-20a12 12 0 0 1 24 0c0 7-4 14-12 20z"/><path d="M24 14c-3 4-3 9 0 14"/><path d="M24 20c3 2 5 2 7 0"/></svg>
+        </div>
+        <h3>Ingredientes selecionados</h3>
+        <p>Combinações pensadas com carinho, do molho à cobertura.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COMBOS ============ -->
+  <section id="combos">
+    <div class="wrap">
+      <div class="titulo-secao">
+        <span class="script">Ofertas</span>
+        <h2>Combos especiais</h2>
+      </div>
+
+      <div id="combos-conteudo">
+      <article class="destaque">
+        <div class="faixa" role="img" aria-label="Pizzas do Combo Camorim"><div class="carimbo">O queridinho do bairro</div></div>
+        <div class="conteudo">
+          <span class="etiqueta">Serve até 6 pessoas</span>
+          <h3>Combo Camorim</h3>
+          <ul>
+            <li>2 pizzas salgadas de 35cm</li>
+            <li>1 bebida de 1,5l</li>
+            <li>Ganha uma pizza doce de 20cm</li>
+          </ul>
+          <div class="preco">
+            <span class="de">de R$ 230,80</span>
+            <span class="por">R$ 184,64</span>
+          </div>
+          <a class="btn js-ifood" href="#" target="_blank" rel="noopener">Pedir o Combo Camorim</a>
+        </div>
+      </article>
+
+      <div class="grade-combos">
+        <article class="combo">
+          <img class="foto" src="fotos/combo-pogili.webp" alt="Foto do Combo Pogili" loading="lazy" width="800" height="600">
+          <h3>Combo Pogili</h3>
+          <p>Espiguinha (35cm) + Modata (25cm) + Coca-Cola 1,5l</p>
+          <span class="ver">Ver e pedir</span>
+          <div class="valor"><strong>R$ 130,90</strong></div>
+        </article>
+        <article class="combo">
+          <img class="foto" src="fotos/combo-galera.webp" alt="Foto do Combo Galera" loading="lazy" width="800" height="600">
+          <h3>Combo Galera</h3>
+          <p>2 Espiguinha (35cm) + Coca-Cola 1,5l</p>
+          <span class="ver">Ver e pedir</span>
+          <div class="valor"><strong>R$ 177,90</strong></div>
+        </article>
+        <article class="combo">
+          <span class="tag">2 por 1</span>
+          <img class="foto" src="fotos/combo-compre-2-pague-1.webp" alt="Foto do Compre 2 e pague 1" loading="lazy" width="800" height="600">
+          <h3>Compre 2 e pague 1</h3>
+          <p>Combo de pizzas de 30cm</p>
+          <span class="ver">Ver e pedir</span>
+          <div class="valor"><strong>R$ 69,90</strong></div>
+        </article>
+        <article class="combo">
+          <img class="foto" src="fotos/combo-solteiro.webp" alt="Foto do Combo Solteiro" loading="lazy" width="800" height="600">
+          <h3>Combo Solteiro</h3>
+          <p>Pizza Modata (25cm) + Coca-Cola lata</p>
+          <span class="ver">Ver e pedir</span>
+          <div class="valor"><strong>R$ 41,50</strong></div>
+        </article>
+        <article class="combo">
+          <span class="tag">Promo</span>
+          <img class="foto" src="fotos/combo-doguinho.webp" alt="Foto do Combo Doguinho" loading="lazy" width="800" height="600">
+          <h3>Combo Doguinho</h3>
+          <p>4 doguinhos de forno com salsicha</p>
+          <span class="ver">Ver e pedir</span>
+          <div class="valor"><strong>R$ 19,90</strong><s>R$ 24,90</s></div>
+        </article>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CARDÁPIO ============ -->
+  <section id="cardapio">
+    <div class="wrap">
+      <div class="titulo-secao">
+        <span class="script">Nosso menu</span>
+        <h2>Cardápio</h2>
+      </div>
+
+      <div id="menu-conteudo">
+      <nav class="abas" aria-label="Categorias do cardápio">
+        <a href="#combos">Combos</a>
+        <a href="#cat-pizzas">Pizzas premium</a>
+        <a href="#cat-esfihas">Esfihas e salgados</a>
+        <a href="#cat-bebidas">Bebidas</a>
+      </nav>
+
+      <div class="menu-grade">
+        <div class="cartao-menu" id="cat-pizzas">
+          <h3>Pizzas premium</h3>
+          <p class="sub">Massa de longa fermentação, aberta na hora.</p>
+          <div class="item com-foto">
+            <img src="fotos/pizza-grande.webp" alt="" loading="lazy" decoding="async">
+            <div>
+            <div class="linha"><span class="nome">Pizza Grande</span><span class="pontos"></span><span class="preco">R$ 86,90</span></div>
+            <div class="desc">8 fatias · 35cm</div>
+            </div>
+          </div>
+          <div class="item com-foto">
+            <img src="fotos/pizza-media.webp" alt="" loading="lazy" decoding="async">
+            <div>
+            <div class="linha"><span class="nome">Pizza Média</span><span class="pontos"></span><span class="preco">R$ 36,90</span></div>
+            <div class="desc">6 fatias · 25cm</div>
+            </div>
+          </div>
+          <div class="item com-foto">
+            <img src="fotos/pizza-pogili-media.webp" alt="" loading="lazy" decoding="async">
+            <div>
+            <div class="linha"><span class="nome">Pizza Pogili Média</span><span class="pontos"></span><span class="preco">a partir de R$ 99,80</span></div>
+            <div class="desc">6 pedaços · 30cm</div>
+            </div>
+          </div>
+
+        </div>
+
+        <div style="display:grid;gap:22px">
+          <div class="cartao-menu" id="cat-esfihas">
+            <h3>Esfihas e salgados</h3>
+            <p class="sub">Assados no forno.</p>
+            <div class="item com-foto">
+              <img src="fotos/esfiha-espinafre-ricota.webp" alt="" loading="lazy" decoding="async">
+              <div>
+              <div class="linha"><span class="nome">Esfiha de espinafre com ricota</span><span class="pontos"></span><span class="preco">R$ 9,50</span></div>
+              </div>
+            </div>
+            <div class="item com-foto">
+              <img src="fotos/doguinho.webp" alt="" loading="lazy" decoding="async">
+              <div>
+              <div class="linha"><span class="nome">Doguinho</span><span class="pontos"></span><span class="preco"><s>R$ 9,80</s>R$ 6,80</span></div>
+              <div class="desc">De forno, com salsicha</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cartao-menu" id="cat-bebidas" style="border-top-color:var(--tinta)">
+            <h3>Bebidas</h3>
+            <div class="item">
+              <div class="linha"><span class="nome">Refrigerante 1,5l</span><span class="pontos"></span><span class="preco">R$ 14,00</span></div>
+              <div class="desc">Coca-Cola, Coca-Cola Zero ou Guaraná Antarctica</div>
+            </div>
+            <div class="item">
+              <div class="linha"><span class="nome">Refrigerante lata 350ml</span><span class="pontos"></span><span class="preco">R$ 7,90</span></div>
+              <div class="desc">Coca-Cola, Guaraná Antarctica ou Guaraná Zero</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+
+      <p class="obs-menu">Preços do iFood. Podem mudar sem aviso — confira no app na hora do pedido.</p>
+    </div>
+  </section>
+
+  <!-- ============ FOTOS ============ -->
+  <section id="fotos">
+    <div class="wrap">
+      <div class="titulo-secao">
+        <span class="script">Galeria</span>
+        <h2>Do nosso forno</h2>
+      </div>
+
+      <div class="galeria">
+        <figure><img src="fotos/pizza-pogili-media.webp" alt="Pizza Pogili Média" loading="lazy" decoding="async"></figure>
+        <figure><img src="fotos/combo-solteiro.webp" alt="Pizza Modata com Coca-Cola lata" loading="lazy" decoding="async"></figure>
+        <figure><img src="fotos/esfiha-espinafre-ricota.webp" alt="Esfiha de espinafre com ricota" loading="lazy" decoding="async"></figure>
+        <figure><img src="fotos/combo-galera.webp" alt="Pizza do Combo Galera" loading="lazy" decoding="async"></figure>
+        <figure><img src="fotos/doguinho.webp" alt="Doguinho de forno" loading="lazy" decoding="async"></figure>
+      </div>
+
+      <div class="centro">
+        <a class="btn btn-insta" href="https://www.instagram.com/casademassaspogili" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          Ver mais no Instagram
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HORÁRIO + ONDE ESTAMOS ============ -->
+  <section id="horario">
+    <div class="wrap">
+      <div class="titulo-secao">
+        <span class="script">Visite a Pogili</span>
+        <h2>Horário e endereço</h2>
+      </div>
+
+      <div class="duas-col">
+        <div class="cartao">
+          <h3>Horário <span class="status js-status" role="status">Verificando…</span></h3>
+          <table class="horarios" aria-label="Horário de funcionamento">
+            <tbody id="horarios-corpo">
+              <tr data-dia="1"><td>Segunda</td><td class="fech">Fechado</td></tr>
+              <tr data-dia="2"><td>Terça</td><td>19h07 às 23h59</td></tr>
+              <tr data-dia="3"><td>Quarta</td><td>19h20 às 23h59</td></tr>
+              <tr data-dia="4"><td>Quinta</td><td>19h30 às 23h59</td></tr>
+              <tr data-dia="5"><td>Sexta</td><td>18h30 às 23h59</td></tr>
+              <tr data-dia="6"><td>Sábado</td><td>19h às 23h59</td></tr>
+              <tr data-dia="0"><td>Domingo</td><td>19h às 23h10</td></tr>
+            </tbody>
+          </table>
+          <p class="nota">Horário de Brasília, conforme o iFood.</p>
+
+          <div class="pagamento">
+            <h4>Formas de pagamento</h4>
+            <p><strong>No iFood:</strong> cartões de débito e crédito (Visa, Mastercard, Elo, Amex, Hipercard) e vales.</p>
+            <p style="margin-top:10px"><strong>Direto com a Pogili:</strong></p>
+            <ul class="formas">
+              <li>Pix</li><li>Dinheiro</li><li>Crédito</li><li>Débito</li>
+              <li>Alelo</li><li>Pluxee</li><li>VR Benefícios</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cartao" id="onde">
+          <h3>Onde estamos</h3>
+          <p class="endereco">
+            <strong>Rua Jerônimo Cerqueira, 26</strong>
+            Camorim, Jacarepaguá · Rio de Janeiro – RJ · CEP 22780-100
+          </p>
+          <div class="mapa">
+            <iframe
+              title="Mapa: Pogili – Rua Jerônimo Cerqueira, 26, Camorim"
+              src="https://maps.google.com/maps?q=Rua%20Jer%C3%B4nimo%20Cerqueira%2C%2026%20-%20Camorim%2C%20Rio%20de%20Janeiro%20-%20RJ%2C%2022780-100&z=16&output=embed"
+              loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          </div>
+          <div class="acoes">
+            <a class="btn btn-ifood" href="https://www.google.com/maps/dir/?api=1&destination=Rua%20Jer%C3%B4nimo%20Cerqueira%2C%2026%2C%20Camorim%2C%20Rio%20de%20Janeiro%20-%20RJ%2C%2022780-100" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s-7-6.2-7-12a7 7 0 1 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              Como chegar
+            </a>
+            <a class="btn btn-insta" href="https://www.instagram.com/casademassaspogili" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+              Instagram
+            </a>
+            <button type="button" class="btn btn-linha" id="copiar">📋 Copiar endereço</button>
+            <button type="button" class="btn btn-linha" id="compartilhar">↗ Compartilhar o site</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEIRA CARIÔ ============ -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <!-- ⚠️ Se quiser, troque o selo desenhado pela logo da Feira Cariô e coloque o link do site da feira -->
+      <div class="feira">
+        <div class="selo-feira" aria-hidden="true"><div>Apoiadora<b>Feira Cariô</b>Camorim</div></div>
+        <div class="texto">
+          <h3>Apoiadora da Feira Cariô</h3>
+          <p>A Pogili apoia a Feira Cariô, feira de economia criativa que acontece todo domingo, das 13h às 18h, aqui no mesmo endereço.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="logo.webp" alt="" width="84" height="84" loading="lazy" decoding="async">
+    <div><strong>Pogili – Casa de Massas</strong></div>
+    <div>Rua Jerônimo Cerqueira, 26 – Camorim, Jacarepaguá, Rio de Janeiro – RJ</div>
+    <div class="redes">
+      <a class="js-ifood" href="#" target="_blank" rel="noopener">iFood</a>
+      <a class="js-whats" href="#" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://www.instagram.com/casademassaspogili" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <div style="opacity:.7">© <span id="ano">2026</span> Pogili – Casa de Massas</div>
+  </div>
+</footer>
+
+<div class="janela" id="janela" role="dialog" aria-modal="true" aria-labelledby="jn-nome">
+  <div class="caixa">
+    <button class="fechar" type="button" aria-label="Fechar">×</button>
+    <img id="jn-foto" src="" alt="">
+    <div class="corpo">
+      <h3 id="jn-nome"></h3>
+      <p class="det" id="jn-det"></p>
+      <div class="vl" id="jn-preco"></div>
+      <div class="botoes">
+        <a class="btn btn-ifood js-ifood" href="#" target="_blank" rel="noopener">Pedir no iFood</a>
+        <a class="btn btn-whats" id="jn-whats" href="#" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="lupa" id="lupa" role="dialog" aria-modal="true" aria-label="Fotos">
+  <button class="fechar" type="button" aria-label="Fechar">×</button>
+  <button class="seta ant" type="button" aria-label="Foto anterior">‹</button>
+  <img src="" alt="">
+  <button class="seta prox" type="button" aria-label="Próxima foto">›</button>
+  <div class="legenda"></div>
+</div>
+
+<div class="aviso" id="aviso" role="status"></div>
+
+<div class="barra-celular">
+  <a class="btn btn-ifood js-ifood" href="#" target="_blank" rel="noopener">Pedir no iFood</a>
+  <a class="btn btn-whats js-whats" href="#" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+<script src="config-supabase.js"></script>
+<script>
+/* ================= CONFIGURAÇÃO ================= */
+// ⚠️ PREENCHER: número do WhatsApp só com dígitos, com 55 + DDD. Ex.: "5521999998888"
+const WHATSAPP = "5521967723158";
+const MENSAGEM_WHATS = "Olá, Pogili! Vim pelo site e quero fazer um pedido.";
+// Google Analytics 4 (opcional): cole aqui o ID, ex.: "G-ABC123XYZ". Vazio = sem contagem.
+const GA_ID = "";
+const IFOOD = "https://www.ifood.com.br/delivery/rio-de-janeiro-rj/pogili---casa-de-massas-jacarepagua/ac3db0b3-b8d2-4b52-9637-96b33a94a9e7";
+
+// Horário padrão (0 = domingo ... 6 = sábado). null = fechado.
+// Se o painel estiver ligado, o horário vem de lá.
+let HORARIO = {
+  0: ["19:00", "23:10"],
+  1: null,
+  2: ["19:07", "23:59"],
+  3: ["19:20", "23:59"],
+  4: ["19:30", "23:59"],
+  5: ["18:30", "23:59"],
+  6: ["19:00", "23:59"]
+};
+/* ================================================ */
+
+const $ = (q, el=document) => el.querySelector(q);
+const $$ = (q, el=document) => [...el.querySelectorAll(q)];
+const zap = msg => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
+const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const brl = v => (v === null || v === undefined || v === "") ? "" :
+  "R$ " + Number(v).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const slug = t => "cat-" + String(t).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const semMov = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (new URLSearchParams(location.search).has("revisao")) document.body.classList.add("revisao");
+if (!/^55\d{10,11}$/.test(WHATSAPP)) document.body.classList.add("sem-whats");
+document.getElementById("ano").textContent = new Date().getFullYear();
+
+function ligarLinks() {
+  $$(".js-ifood").forEach(a => a.href = IFOOD);
+  $$(".js-whats").forEach(a => a.href = zap(MENSAGEM_WHATS));
+}
+
+// contagem de cliques (só funciona com GA_ID preenchido)
+if (GA_ID) {
+  const sc = document.createElement("script"); sc.async = true;
+  sc.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID; document.head.appendChild(sc);
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function(){ dataLayer.push(arguments); };
+  gtag("js", new Date()); gtag("config", GA_ID);
+}
+function registrar(evento, detalhe) { if (window.gtag) gtag("event", evento, { local: detalhe }); }
+document.addEventListener("click", e => {
+  const a = e.target.closest("a"); if (!a) return;
+  const onde = (a.closest("section, header, footer, .barra-celular, .janela") || {}).className || "";
+  const local = onde.split(" ")[0] || "pagina";
+  if (a.classList.contains("js-ifood")) registrar("clique_ifood", local);
+  else if (a.classList.contains("js-whats") || a.id === "jn-whats") registrar("clique_whatsapp", local);
+  else if (a.href.includes("instagram.com")) registrar("clique_instagram", local);
+  else if (a.href.includes("google.com/maps")) registrar("clique_como_chegar", local);
+});
+
+/* ---------- horário / aberto agora ---------- */
+const DIAS = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+const DIAS_TAB = ["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
+const paraMin = h => { const [a,b] = h.split(":").map(Number); return a*60 + b; };
+const fmt = h => { const [a,b] = h.split(":"); return Number(a) + "h" + (b === "00" ? "" : b); };
+let fechadoHoje = false;
+
+function agoraBrasilia(){
+  const p = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Sao_Paulo", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+  }).formatToParts(new Date());
+  const v = t => p.find(x => x.type === t).value;
+  const dia = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(v("weekday"));
+  return { dia, min: Number(v("hour")) * 60 + Number(v("minute")) };
+}
+const hojeISO = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date());
+
+function atualizarStatus(){
+  const { dia, min } = agoraBrasilia();
+  const hoje = fechadoHoje ? null : HORARIO[dia];
+  let aberto = false, texto = "Fechado";
+
+  if (hoje && min >= paraMin(hoje[0]) && min <= paraMin(hoje[1])) {
+    aberto = true;
+    const falta = paraMin(hoje[1]) - min;
+    texto = falta <= 60 ? "Aberto · fecha em " + falta + " min" : "Aberto agora · até " + fmt(hoje[1]);
+  } else if (hoje && min < paraMin(hoje[0])) {
+    const falta = paraMin(hoje[0]) - min;
+    texto = falta <= 180
+      ? "Fechado · abre em " + (falta >= 60 ? Math.floor(falta/60) + "h" + String(falta%60).padStart(2,"0") : falta + " min")
+      : "Fechado · abre hoje às " + fmt(hoje[0]);
+  } else {
+    for (let i = 1; i <= 7; i++) {
+      const d = (dia + i) % 7;
+      if (HORARIO[d]) { texto = (fechadoHoje ? "Fechado hoje" : "Fechado") + " · abre " + (i === 1 ? "amanhã" : DIAS[d]) + " às " + fmt(HORARIO[d][0]); break; }
+    }
+  }
+  $$(".js-status").forEach(el => {
+    el.textContent = texto;
+    el.classList.toggle("aberto", aberto);
+    el.classList.toggle("fechado", !aberto);
+  });
+  $$(".horarios tr").forEach(tr => tr.classList.toggle("hoje", Number(tr.dataset.dia) === dia));
+}
+setInterval(atualizarStatus, 60 * 1000);
+
+/* ---------- topo: sombra e seção atual ---------- */
+const topo = $("header.topo");
+addEventListener("scroll", () => {
+  topo.classList.toggle("rolou", scrollY > 10);
+  const links = $$(".topo nav a");
+  let at = -1;
+  links.forEach((a, i) => { const el = $(a.getAttribute("href")); if (el && el.getBoundingClientRect().top < 120) at = i; });
+  links.forEach((a, i) => a.classList.toggle("ativa", i === at));
+  const abas = $$(".abas a");
+  let ab = -1;
+  abas.forEach((a, i) => { const el = $(a.getAttribute("href")); if (el && el.getBoundingClientRect().top < 160) ab = i; });
+  abas.forEach((a, i) => a.classList.toggle("ativa", i === ab));
+}, { passive: true });
+
+/* ---------- carrossel do topo ---------- */
+let SLIDES = [
+  { v: "36,90", t: "Pizza Média", s: "25cm · 6 fatias", link: "#cardapio" },
+  { v: "41,50", t: "Combo Solteiro", s: "Modata 25cm + lata", link: "#combos" },
+  { v: "69,90", t: "Compre 2, pague 1", s: "Pizzas de 30cm", link: "#combos" }
+];
+let slide = 0, timer;
+const etq = $("#etiqueta"), pontosHero = $(".pontos");
+function iniciarCarrossel() {
+  pontosHero.innerHTML = "";
+  SLIDES.forEach((_, i) => {
+    const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", "Destaque " + (i + 1));
+    b.onclick = () => irPara(i, true); pontosHero.appendChild(b);
+  });
+  $(".controles").style.display = SLIDES.length > 1 ? "" : "none";
+  irPara(0); reiniciar();
+}
+function irPara(i, manual) {
+  if (!SLIDES.length) return;
+  slide = (i + SLIDES.length) % SLIDES.length;
+  $$(".disco img").forEach((im, k) => im.classList.toggle("ativo", k === slide));
+  [...pontosHero.children].forEach((b, k) => b.classList.toggle("ativo", k === slide));
+  const d = SLIDES[slide];
+  etq.style.display = d.v ? "" : "none";
+  etq.innerHTML = '<span class="v"><small>R$</small>' + esc(d.v) + '</span><span class="t">' + esc(d.t) + '<small>' + esc(d.s) + '</small></span>';
+  etq.href = d.link || "#combos";
+  etq.classList.remove("troca"); void etq.offsetWidth; etq.classList.add("troca");
+  if (manual) reiniciar();
+}
+function reiniciar() { clearInterval(timer); if (!semMov && SLIDES.length > 1) timer = setInterval(() => irPara(slide + 1), 5000); }
+$("#h-ant").onclick = () => irPara(slide - 1, true);
+$("#h-prox").onclick = () => irPara(slide + 1, true);
+$(".hero-pizza").addEventListener("mouseenter", () => clearInterval(timer));
+$(".hero-pizza").addEventListener("mouseleave", reiniciar);
+
+/* ---------- aparecer ao rolar ---------- */
+const obs = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add("visivel"); obs.unobserve(e.target); }
+}), { threshold: .12 });
+function revelar(raiz = document) {
+  $$(".titulo-secao, .destaque, .combo, .cartao-menu, .galeria figure, .cartao, .feira, .passo", raiz)
+    .filter(el => !el.classList.contains("revela"))
+    .forEach((el, i) => { el.classList.add("revela"); el.style.transitionDelay = (i % 4) * 70 + "ms"; obs.observe(el); });
+}
+
+/* ---------- janela do produto ---------- */
+const janela = $("#janela");
+function abrirProduto({ nome, det, preco, foto }) {
+  $("#jn-nome").textContent = nome;
+  $("#jn-det").textContent = det || "";
+  $("#jn-preco").innerHTML = preco;
+  $("#jn-foto").src = foto || "logo.webp"; $("#jn-foto").alt = nome;
+  const precoTxt = $("#jn-preco").textContent.replace(/\s+/g, " ").trim();
+  $("#jn-whats").href = zap("Olá, Pogili! Vim pelo site e quero pedir: " + nome + (precoTxt ? " (" + precoTxt + ")" : "") + ".");
+  janela.classList.add("aberta"); document.body.style.overflow = "hidden"; document.body.classList.add("modal");
+  $(".fechar", janela).focus();
+}
+function fecharJanelas() {
+  $$(".janela, .lupa").forEach(j => j.classList.remove("aberta"));
+  document.body.style.overflow = ""; document.body.classList.remove("modal");
+}
+function ligarProdutos(raiz = document) {
+  $$(".combo", raiz).forEach(c => {
+    c.classList.add("clicavel"); c.tabIndex = 0; c.setAttribute("role", "button");
+    const dados = () => ({
+      nome: $("h3", c).textContent, det: $("p", c) ? $("p", c).textContent : "",
+      preco: ($(".valor strong", c) ? $(".valor strong", c).outerHTML.replace(/strong/g, "span") : "") + ($(".valor s", c) ? $(".valor s", c).outerHTML : ""),
+      foto: $("img", c) ? $("img", c).src : ""
+    });
+    c.addEventListener("click", () => abrirProduto(dados()));
+    c.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrirProduto(dados()); } });
+  });
+  $$(".item.com-foto", raiz).forEach(it => {
+    it.classList.add("clicavel"); it.tabIndex = 0; it.setAttribute("role", "button");
+    const dados = () => {
+      const p = $(".preco", it) ? $(".preco", it).cloneNode(true) : document.createElement("span"), velho = $("s", p);
+      if (velho) velho.remove();
+      return { nome: $(".nome", it).textContent, det: $(".desc", it) ? $(".desc", it).textContent : "",
+               preco: p.textContent + (velho ? velho.outerHTML : ""), foto: $("img", it).src };
+    };
+    it.addEventListener("click", () => abrirProduto(dados()));
+    it.addEventListener("keydown", e => { if (e.key === "Enter") abrirProduto(dados()); });
+  });
+}
+
+/* ---------- galeria ampliada ---------- */
+const lupa = $("#lupa"), fotosGal = $$(".galeria img");
+let atual = 0;
+function mostrarFoto(i) {
+  atual = (i + fotosGal.length) % fotosGal.length;
+  $("img", lupa).src = fotosGal[atual].src; $("img", lupa).alt = fotosGal[atual].alt;
+  $(".legenda", lupa).textContent = fotosGal[atual].alt + "  ·  " + (atual + 1) + "/" + fotosGal.length;
+}
+fotosGal.forEach((img, i) => img.parentElement.addEventListener("click", () => {
+  mostrarFoto(i); lupa.classList.add("aberta"); document.body.style.overflow = "hidden"; document.body.classList.add("modal");
+}));
+$(".ant", lupa).onclick = e => { e.stopPropagation(); mostrarFoto(atual - 1); };
+$(".prox", lupa).onclick = e => { e.stopPropagation(); mostrarFoto(atual + 1); };
+let toqueX = null;
+lupa.addEventListener("touchstart", e => toqueX = e.touches[0].clientX, { passive: true });
+lupa.addEventListener("touchend", e => {
+  if (toqueX === null) return;
+  const dx = e.changedTouches[0].clientX - toqueX;
+  if (Math.abs(dx) > 50) mostrarFoto(atual + (dx < 0 ? 1 : -1));
+  toqueX = null;
+});
+$$(".janela, .lupa").forEach(j => j.addEventListener("click", e => {
+  if (e.target === j || e.target.classList.contains("fechar")) fecharJanelas();
+}));
+addEventListener("keydown", e => {
+  if (e.key === "Escape") fecharJanelas();
+  if (lupa.classList.contains("aberta")) {
+    if (e.key === "ArrowRight") mostrarFoto(atual + 1);
+    if (e.key === "ArrowLeft") mostrarFoto(atual - 1);
+  }
+});
+
+/* ---------- copiar / compartilhar ---------- */
+function avisar(txt) {
+  const a = $("#aviso"); a.textContent = txt; a.classList.add("mostra");
+  clearTimeout(avisar.t); avisar.t = setTimeout(() => a.classList.remove("mostra"), 2200);
+}
+async function copiar(txt) {
+  try { await navigator.clipboard.writeText(txt); return true; }
+  catch { const t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t); t.select();
+          const ok = document.execCommand("copy"); t.remove(); return ok; }
+}
+$("#copiar").onclick = async () => {
+  if (await copiar("Rua Jerônimo Cerqueira, 26 – Camorim, Jacarepaguá, Rio de Janeiro – RJ, 22780-100")) avisar("Endereço copiado!");
+};
+$("#compartilhar").onclick = async () => {
+  const dados = { title: "Pogili – Casa de Massas", text: "Pizza artesanal de longa fermentação no Camorim 🍕", url: location.href };
+  if (navigator.share) { try { await navigator.share(dados); } catch {} }
+  else if (await copiar(location.href)) avisar("Link do site copiado!");
+};
+
+/* =====================================================================
+   CONTEÚDO DO PAINEL (Supabase)
+   Se o painel não estiver configurado ou falhar, o site usa o conteúdo
+   que já está escrito acima no HTML.
+   ===================================================================== */
+const ativos = l => (l || []).filter(x => x.ativo !== false).sort((a, b) => (a.ordem ?? 0) - (b.ordem ?? 0));
+
+function htmlPrecoItem(it) {
+  if (it.preco === null || it.preco === undefined) return "";
+  return '<span class="preco">' + (it.preco_antigo ? "<s>" + brl(it.preco_antigo) + "</s>" : "") +
+         (it.prefixo_preco ? esc(it.prefixo_preco) + " " : "") + brl(it.preco) + "</span>";
+}
+
+function montarCombos(lista) {
+  const cs = ativos(lista); if (!cs.length) return;
+  const p = cs.find(c => c.principal), resto = cs.filter(c => c !== p);
+  let h = "";
+  if (p) {
+    h += '<article class="destaque">' +
+      '<div class="faixa" role="img" aria-label="Foto do ' + esc(p.nome) + '"' + (p.foto_url ? ' style="background-image:url(\'' + esc(p.foto_url) + '\')"' : "") + ">" +
+        (p.carimbo ? '<div class="carimbo">' + esc(p.carimbo) + "</div>" : "") + "</div>" +
+      '<div class="conteudo">' +
+        (p.etiqueta ? '<span class="etiqueta">' + esc(p.etiqueta) + "</span>" : "") +
+        "<h3>" + esc(p.nome) + "</h3>" +
+        (p.lista && p.lista.length ? "<ul>" + p.lista.map(l => "<li>" + esc(l) + "</li>").join("") + "</ul>"
+                                   : (p.descricao ? '<p class="desc-destaque">' + esc(p.descricao) + "</p>" : "")) +
+        '<div class="preco">' + (p.preco_antigo ? '<span class="de">de ' + brl(p.preco_antigo) + "</span>" : "") +
+          '<span class="por">' + brl(p.preco) + "</span></div>" +
+        '<a class="btn js-ifood" href="#" target="_blank" rel="noopener">' + esc(p.botao || "Pedir no iFood") + "</a>" +
+      "</div></article>";
+  }
+  if (resto.length) {
+    h += '<div class="grade-combos">' + resto.map(c =>
+      '<article class="combo">' +
+        (c.tag ? '<span class="tag">' + esc(c.tag) + "</span>" : "") +
+        '<img class="foto" src="' + esc(c.foto_url || "logo.webp") + '" alt="Foto do ' + esc(c.nome) + '" loading="lazy" decoding="async" width="800" height="600">' +
+        "<h3>" + esc(c.nome) + "</h3>" +
+        (c.descricao ? "<p>" + esc(c.descricao) + "</p>" : "<p></p>") +
+        '<span class="ver">Ver e pedir</span>' +
+        '<div class="valor"><strong>' + brl(c.preco) + "</strong>" + (c.preco_antigo ? "<s>" + brl(c.preco_antigo) + "</s>" : "") + "</div>" +
+      "</article>").join("") + "</div>";
+  }
+  $("#combos-conteudo").innerHTML = h;
+}
+
+function montarCardapio(categorias, itens) {
+  const cats = ativos(categorias).map(c => ({ ...c, itens: ativos(itens).filter(i => i.categoria_id === c.id) })).filter(c => c.itens.length);
+  if (!cats.length) return;
+  const abas = '<nav class="abas" aria-label="Categorias do cardápio"><a href="#combos">Combos</a>' +
+    cats.map(c => '<a href="#' + slug(c.nome) + '">' + esc(c.nome) + "</a>").join("") + "</nav>";
+  const cartoes = cats.map(c =>
+    '<div class="cartao-menu" id="' + slug(c.nome) + '"><h3>' + esc(c.nome) + "</h3>" +
+      (c.descricao ? '<p class="sub">' + esc(c.descricao) + "</p>" : "") +
+      c.itens.map(it => {
+        const texto = '<div class="linha"><span class="nome">' + esc(it.nome) + '</span><span class="pontos"></span>' + htmlPrecoItem(it) + "</div>" +
+          ((it.detalhe || it.descricao) ? '<div class="desc">' + esc([it.detalhe, it.descricao].filter(Boolean).join(" — ")) + "</div>" : "");
+        return it.foto_url
+          ? '<div class="item com-foto"><img src="' + esc(it.foto_url) + '" alt="" loading="lazy" decoding="async"><div>' + texto + "</div></div>"
+          : '<div class="item">' + texto + "</div>";
+      }).join("") +
+    "</div>").join("");
+  $("#menu-conteudo").innerHTML = abas + '<div class="menu-colunas">' + cartoes + "</div>";
+}
+
+function montarHorarios(linhas) {
+  if (!linhas || !linhas.length) return;
+  const novo = {};
+  for (let d = 0; d < 7; d++) novo[d] = null;
+  linhas.forEach(l => { if (l.aberto && l.abre && l.fecha) novo[l.dia] = [l.abre.slice(0, 5), l.fecha.slice(0, 5)]; });
+  HORARIO = novo;
+  $("#horarios-corpo").innerHTML = [1, 2, 3, 4, 5, 6, 0].map(d =>
+    '<tr data-dia="' + d + '"><td>' + DIAS_TAB[d] + "</td>" +
+    (HORARIO[d] ? "<td>" + fmt(HORARIO[d][0]) + " às " + fmt(HORARIO[d][1]) + "</td>" : '<td class="fech">Fechado</td>') + "</tr>").join("");
+}
+
+function montarDestaques(lista) {
+  const ds = ativos(lista); if (!ds.length) return;
+  $(".disco").innerHTML = ds.map((d, i) =>
+    '<img src="' + esc(d.foto_url) + '" alt="' + esc(d.titulo) + '" style="--z:' + Number(d.zoom || 1.2) + ";object-position:" + esc(d.posicao || "50% 50%") + '"' +
+    (i === 0 ? ' fetchpriority="high"' : ' decoding="async"') + ">").join("");
+  SLIDES = ds.map(d => ({
+    v: d.preco ? Number(d.preco).toLocaleString("pt-BR", { minimumFractionDigits: 2 }) : "",
+    t: d.titulo, s: d.subtitulo || "", link: d.link || "#combos"
+  }));
+  iniciarCarrossel();
+}
+
+function montarAvisos(lista) {
+  const hoje = hojeISO();
+  const vale = ativos(lista).filter(a => (!a.inicio || a.inicio <= hoje) && (!a.fim || a.fim >= hoje));
+  fechadoHoje = vale.some(a => a.tipo === "fechado");
+  $("#avisos").innerHTML = vale.map(a => '<div class="aviso-faixa ' + esc(a.tipo) + '">' + esc(a.texto) + "</div>").join("");
+}
+
+function aplicar(dados) {
+  try {
+    montarCombos(dados.combos);
+    montarCardapio(dados.categorias, dados.itens);
+    montarHorarios(dados.horarios);
+    montarDestaques(dados.destaques);
+    montarAvisos(dados.avisos);
+  } catch (e) { console.warn("Pogili: erro ao montar conteúdo do painel", e); }
+  ligarLinks(); ligarProdutos(); revelar(); atualizarStatus();
+}
+
+async function carregarPainel() {
+  const cfg = window.POGILI_SUPABASE || {};
+  if (!cfg.url || !cfg.chave) return;
+  try {   // mostra logo a última versão guardada, enquanto busca a nova
+    const guardado = JSON.parse(localStorage.getItem("pogili-conteudo") || "null");
+    if (guardado) aplicar(guardado);
+  } catch {}
+  const tabelas = ["categorias", "itens", "combos", "destaques", "horarios", "avisos"];
+  try {
+    const res = await Promise.all(tabelas.map(t =>
+      fetch(cfg.url.replace(/\/$/, "") + "/rest/v1/" + t + "?select=*", {
+        headers: cfg.chave.startsWith("eyJ") ? { apikey: cfg.chave, Authorization: "Bearer " + cfg.chave } : { apikey: cfg.chave }
+      }).then(r => { if (!r.ok) throw new Error(t + " " + r.status); return r.json(); })));
+    const dados = Object.fromEntries(tabelas.map((t, i) => [t, res[i]]));
+    aplicar(dados);
+    try { localStorage.setItem("pogili-conteudo", JSON.stringify(dados)); } catch {}
+  } catch (e) { console.warn("Pogili: painel indisponível, usando conteúdo do site.", e); }
+}
+
+/* ---------- início ---------- */
+ligarLinks();
+ligarProdutos();
+revelar();
+iniciarCarrossel();
+atualizarStatus();
+carregarPainel();
+</script>
+</body>
+</html>
