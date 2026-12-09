@@ -479,6 +479,73 @@ footer .redes{margin:10px 0 14px;display:flex;justify-content:center;gap:18px;fl
 .avisos .aviso-faixa.promo::before{content:"★"}
 .avisos .aviso-faixa.fechado::before{content:"!";width:20px;height:20px;border-radius:50%;background:#fff;color:var(--vermelho);display:grid;place-items:center;font-size:.8rem}
 
+/* ===== PEDIDO (carrinho) ===== */
+.add{flex:none;width:34px;height:34px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;
+  background:var(--amarelo);color:var(--tinta);font-size:1.35rem;font-weight:700;line-height:1;margin-left:10px;
+  box-shadow:0 4px 10px -4px rgba(0,0,0,.35);transition:transform .15s}
+.add:hover{transform:scale(1.1)}
+.add:active{transform:scale(.92)}
+.item .linha{align-items:center}
+.item.esgotado .nome{text-decoration:line-through;opacity:.55}
+.item.esgotado > img{filter:grayscale(1);opacity:.6}
+.esgotado-txt{color:var(--tinta-suave) !important;font-weight:700;font-size:.85rem;background:#EEE;padding:3px 8px;border-radius:6px}
+.combo .rodape-combo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 10px;margin-top:10px}
+.combo .rodape-combo .valor{margin-top:0}
+.combo .add{margin-left:0;width:auto;height:auto;padding:9px 14px;border-radius:999px;font-family:"Poppins",sans-serif;font-size:.85rem;font-weight:600}
+.combo.esgotado{opacity:.6}
+.combo.esgotado .foto{filter:grayscale(1)}
+.destaque .acoes-destaque{display:flex;flex-wrap:wrap;gap:10px}
+.destaque .btn-add-destaque{background:#fff;color:var(--vermelho)}
+.destaque .btn-add-destaque:hover{background:var(--creme)}
+.btn-carrinho-janela{background:var(--tinta);color:#fff}
+.btn-carrinho-janela:hover{background:#000}
+
+.fab-pedido{position:fixed;right:22px;bottom:22px;z-index:70;display:none;align-items:center;gap:10px;border:0;cursor:pointer;
+  background:var(--vermelho);color:#fff;font-family:"Poppins",sans-serif;font-weight:600;font-size:.98rem;
+  padding:14px 20px;border-radius:999px;box-shadow:0 14px 30px -10px rgba(200,35,27,.7)}
+.fab-pedido.mostra{display:inline-flex}
+.fab-pedido b{background:#fff;color:var(--vermelho);border-radius:999px;min-width:26px;height:26px;display:grid;place-items:center;font-size:.85rem;padding:0 7px}
+.fab-pedido.pula,.barra-celular .pula{animation:pula .45s ease}
+@keyframes pula{30%{transform:scale(1.12)}60%{transform:scale(.96)}}
+@media (max-width:759px){.fab-pedido{display:none !important}}
+.barra-celular #bc-pedido{display:none}
+body.tem-pedido .barra-celular #bc-pedido{display:inline-flex}
+body.tem-pedido .barra-celular .js-whats{display:none}
+
+.gaveta{position:fixed;inset:0;z-index:105;display:none;background:rgba(20,14,10,.5);justify-content:flex-end}
+.gaveta.aberta{display:flex;animation:aparece .2s ease}
+.gaveta .painel-g{background:#fff;width:min(460px,100%);height:100%;display:flex;flex-direction:column;animation:entra .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes entra{from{transform:translateX(40px);opacity:.4}}
+@media (max-width:759px){.gaveta{align-items:flex-end}.gaveta .painel-g{height:auto;max-height:94vh;border-radius:22px 22px 0 0;width:100%}}
+.gaveta .cab-g{display:flex;align-items:center;gap:10px;padding:18px 20px;border-bottom:1px solid var(--linha)}
+.gaveta .cab-g h3{flex:1;font-family:"Poppins",sans-serif;font-size:1.3rem;font-weight:800}
+.gaveta .fechar{position:static;box-shadow:none;background:var(--creme)}
+.gaveta .corpo-g{flex:1;overflow:auto;padding:6px 20px 20px}
+.linha-ped{padding:14px 0;border-bottom:1px dashed var(--linha)}
+.linha-ped .topo-l{display:flex;align-items:center;gap:10px}
+.linha-ped .topo-l b{flex:1;font-size:1rem}
+.linha-ped .vl-l{font-weight:800;color:var(--vermelho);white-space:nowrap}
+.qtd{display:flex;align-items:center;gap:2px;background:var(--creme);border-radius:999px;padding:3px}
+.qtd button{width:30px;height:30px;border-radius:50%;border:0;background:#fff;cursor:pointer;font-weight:800;font-size:1.05rem;color:var(--tinta);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.qtd span{min-width:26px;text-align:center;font-weight:800}
+.linha-ped input{margin-top:8px}
+.campo-p{display:grid;gap:6px;margin-top:14px;font-weight:700;font-size:.9rem}
+.campo-p small{font-weight:400;color:var(--tinta-suave)}
+.entrada-p{width:100%;padding:12px 14px;border:1.5px solid var(--linha);border-radius:12px;font:inherit;font-weight:400;background:#fff;color:var(--tinta)}
+.entrada-p:focus{outline:none;border-color:var(--tinta)}
+.opcoes-p{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opcoes-p label{display:flex;align-items:center;justify-content:center;gap:6px;padding:11px;border:1.5px solid var(--linha);border-radius:12px;cursor:pointer;font-weight:700}
+.opcoes-p input{accent-color:var(--vermelho)}
+.opcoes-p label:has(input:checked){border-color:var(--vermelho);background:#FFF5F4;color:var(--vermelho)}
+.total-p{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;font-family:"Poppins",sans-serif;font-weight:800;font-size:1.25rem}
+.nota-p{font-size:.85rem;color:var(--tinta-suave);margin-top:6px}
+.nota-p.fechado{color:var(--vermelho);font-weight:700}
+.rodape-g{padding:14px 20px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--linha);display:grid;gap:8px}
+.rodape-g .btn{width:100%;min-width:0}
+.link-limpar{background:none;border:0;color:var(--tinta-suave);text-decoration:underline;cursor:pointer;font:inherit;font-size:.85rem}
+.vazio-p{text-align:center;color:var(--tinta-suave);padding:30px 10px}
+.erro-p{color:var(--vermelho);font-weight:700;font-size:.88rem;margin-top:8px}
+
 /* ===== INTERAÇÕES ===== */
 header.topo{transition:box-shadow .25s}
 header.topo.rolou{box-shadow:0 6px 20px -10px rgba(58,36,24,.35)}
@@ -530,7 +597,7 @@ header.topo.rolou{box-shadow:0 6px 20px -10px rgba(58,36,24,.35)}
 .lupa .legenda{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#F3E6CF;font-weight:700}
 .lupa .fechar{top:16px;right:16px}
 
-body.modal .barra-celular{display:none}
+body.modal .barra-celular,body.modal .fab-pedido{display:none !important}
 body.sem-whats .js-whats, body.sem-whats #jn-whats{display:none !important}
 body.sem-whats .barra-celular{grid-template-columns:1fr}
 /* aviso */
@@ -935,6 +1002,7 @@ body.sem-whats .barra-celular{grid-template-columns:1fr}
       <div class="botoes">
         <a class="btn btn-ifood js-ifood" href="#" target="_blank" rel="noopener">Pedir no iFood</a>
         <a class="btn btn-whats" id="jn-whats" href="#" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+        <button type="button" class="btn btn-carrinho-janela" id="jn-add">+ Adicionar ao pedido</button>
       </div>
     </div>
   </div>
@@ -953,6 +1021,45 @@ body.sem-whats .barra-celular{grid-template-columns:1fr}
 <div class="barra-celular">
   <a class="btn btn-ifood js-ifood" href="#" target="_blank" rel="noopener">Pedir no iFood</a>
   <a class="btn btn-whats js-whats" href="#" target="_blank" rel="noopener">WhatsApp</a>
+  <button type="button" class="btn btn-whats" id="bc-pedido">Meu pedido</button>
+</div>
+
+<button type="button" class="fab-pedido" id="fab-pedido" aria-label="Ver meu pedido">🛒 Meu pedido <b id="fab-qtd">0</b><span id="fab-total"></span></button>
+
+<div class="gaveta" id="gaveta" role="dialog" aria-modal="true" aria-labelledby="g-titulo">
+  <div class="painel-g">
+    <div class="cab-g"><h3 id="g-titulo">Meu pedido</h3><button class="fechar" type="button" aria-label="Fechar">×</button></div>
+    <div class="corpo-g">
+      <div id="g-lista"></div>
+      <div id="g-form">
+        <div class="total-p"><span>Total</span><span id="g-total"></span></div>
+        <p class="nota-p" id="g-nota-total"></p>
+        <label class="campo-p">Seu nome<input class="entrada-p" id="p-nome" autocomplete="name" placeholder="Como podemos te chamar?"></label>
+        <div class="campo-p">Como quer receber?
+          <div class="opcoes-p">
+            <label><input type="radio" name="p-tipo" value="entrega" checked> Entrega</label>
+            <label><input type="radio" name="p-tipo" value="retirada"> Retirada</label>
+          </div>
+        </div>
+        <label class="campo-p" id="p-end-campo">Endereço de entrega<input class="entrada-p" id="p-end" autocomplete="street-address" placeholder="Rua, número, complemento e bairro"></label>
+        <label class="campo-p">Pagamento
+          <select class="entrada-p" id="p-pag">
+            <option>Pix</option><option>Dinheiro</option><option>Cartão de crédito</option><option>Cartão de débito</option>
+            <option>Alelo</option><option>Pluxee</option><option>VR Benefícios</option>
+          </select>
+        </label>
+        <label class="campo-p" id="p-troco-campo" hidden>Troco para quanto?<input class="entrada-p" id="p-troco" inputmode="decimal" placeholder="Ex.: 100"></label>
+        <label class="campo-p">Observações <small>(opcional)</small><textarea class="entrada-p" id="p-obs" rows="2" placeholder="Ex.: tocar o interfone, sem cebola…"></textarea></label>
+        <p class="nota-p">A taxa de entrega, se houver, é combinada pelo WhatsApp.</p>
+        <p class="nota-p fechado" id="g-fechado" hidden>Estamos fechados agora. Você pode mandar o pedido, e a Pogili responde quando abrir.</p>
+        <p class="erro-p" id="g-erro" hidden></p>
+      </div>
+    </div>
+    <div class="rodape-g" id="g-rodape">
+      <button type="button" class="btn btn-whats" id="g-enviar">Enviar pedido pelo WhatsApp</button>
+      <button type="button" class="link-limpar" id="g-limpar">Esvaziar pedido</button>
+    </div>
+  </div>
 </div>
 
 <script src="config-supabase.js"></script>
@@ -1020,7 +1127,7 @@ const DIAS = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
 const DIAS_TAB = ["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
 const paraMin = h => { const [a,b] = h.split(":").map(Number); return a*60 + b; };
 const fmt = h => { const [a,b] = h.split(":"); return Number(a) + "h" + (b === "00" ? "" : b); };
-let fechadoHoje = false;
+let fechadoHoje = false, abertoAgora = false;
 
 function agoraBrasilia(){
   const p = new Intl.DateTimeFormat("en-US", {
@@ -1052,6 +1159,8 @@ function atualizarStatus(){
       if (HORARIO[d]) { texto = (fechadoHoje ? "Fechado hoje" : "Fechado") + " · abre " + (i === 1 ? "amanhã" : DIAS[d]) + " às " + fmt(HORARIO[d][0]); break; }
     }
   }
+  abertoAgora = aberto;
+  const gf = $("#g-fechado"); if (gf) gf.hidden = aberto;
   $$(".js-status").forEach(el => {
     el.textContent = texto;
     el.classList.toggle("aberto", aberto);
@@ -1122,7 +1231,10 @@ function revelar(raiz = document) {
 
 /* ---------- janela do produto ---------- */
 const janela = $("#janela");
-function abrirProduto({ nome, det, preco, foto }) {
+let produtoAberto = null;
+function abrirProduto({ nome, det, preco, foto }, prod) {
+  produtoAberto = prod || null;
+  $("#jn-add").style.display = (prod && !document.body.classList.contains("sem-whats")) ? "" : "none";
   $("#jn-nome").textContent = nome;
   $("#jn-det").textContent = det || "";
   $("#jn-preco").innerHTML = preco;
@@ -1133,7 +1245,7 @@ function abrirProduto({ nome, det, preco, foto }) {
   $(".fechar", janela).focus();
 }
 function fecharJanelas() {
-  $$(".janela, .lupa").forEach(j => j.classList.remove("aberta"));
+  $$(".janela, .lupa, .gaveta").forEach(j => j.classList.remove("aberta"));
   document.body.style.overflow = ""; document.body.classList.remove("modal");
 }
 function ligarProdutos(raiz = document) {
@@ -1144,8 +1256,8 @@ function ligarProdutos(raiz = document) {
       preco: ($(".valor strong", c) ? $(".valor strong", c).outerHTML.replace(/strong/g, "span") : "") + ($(".valor s", c) ? $(".valor s", c).outerHTML : ""),
       foto: $("img", c) ? $("img", c).src : ""
     });
-    c.addEventListener("click", () => abrirProduto(dados()));
-    c.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrirProduto(dados()); } });
+    c.addEventListener("click", () => abrirProduto(dados(), lerProduto(c)));
+    c.addEventListener("keydown", e => { if (e.target === c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); abrirProduto(dados(), lerProduto(c)); } });
   });
   $$(".item.com-foto", raiz).forEach(it => {
     it.classList.add("clicavel"); it.tabIndex = 0; it.setAttribute("role", "button");
@@ -1155,8 +1267,8 @@ function ligarProdutos(raiz = document) {
       return { nome: $(".nome", it).textContent, det: $(".desc", it) ? $(".desc", it).textContent : "",
                preco: p.textContent + (velho ? velho.outerHTML : ""), foto: $("img", it).src };
     };
-    it.addEventListener("click", () => abrirProduto(dados()));
-    it.addEventListener("keydown", e => { if (e.key === "Enter") abrirProduto(dados()); });
+    it.addEventListener("click", () => abrirProduto(dados(), lerProduto(it)));
+    it.addEventListener("keydown", e => { if (e.target === it && e.key === "Enter") abrirProduto(dados(), lerProduto(it)); });
   });
 }
 
@@ -1181,7 +1293,7 @@ lupa.addEventListener("touchend", e => {
   if (Math.abs(dx) > 50) mostrarFoto(atual + (dx < 0 ? 1 : -1));
   toqueX = null;
 });
-$$(".janela, .lupa").forEach(j => j.addEventListener("click", e => {
+$$(".janela, .lupa, .gaveta").forEach(j => j.addEventListener("click", e => {
   if (e.target === j || e.target.classList.contains("fechar")) fecharJanelas();
 }));
 addEventListener("keydown", e => {
@@ -1217,8 +1329,10 @@ $("#compartilhar").onclick = async () => {
    que já está escrito acima no HTML.
    ===================================================================== */
 const ativos = l => (l || []).filter(x => x.ativo !== false).sort((a, b) => (a.ordem ?? 0) - (b.ordem ?? 0));
+const esgotadoHoje = x => !!x.esgotado_em && x.esgotado_em === hojeISO();
 
 function htmlPrecoItem(it) {
+  if (esgotadoHoje(it)) return '<span class="preco esgotado-txt">Esgotado hoje</span>';
   if (it.preco === null || it.preco === undefined) return "";
   return '<span class="preco">' + (it.preco_antigo ? "<s>" + brl(it.preco_antigo) + "</s>" : "") +
          (it.prefixo_preco ? esc(it.prefixo_preco) + " " : "") + brl(it.preco) + "</span>";
@@ -1229,7 +1343,7 @@ function montarCombos(lista) {
   const p = cs.find(c => c.principal), resto = cs.filter(c => c !== p);
   let h = "";
   if (p) {
-    h += '<article class="destaque">' +
+    h += '<article class="destaque' + (esgotadoHoje(p) ? " esgotado" : "") + '">' +
       '<div class="faixa" role="img" aria-label="Foto do ' + esc(p.nome) + '"' + (p.foto_url ? ' style="background-image:url(\'' + esc(p.foto_url) + '\')"' : "") + ">" +
         (p.carimbo ? '<div class="carimbo">' + esc(p.carimbo) + "</div>" : "") + "</div>" +
       '<div class="conteudo">' +
@@ -1244,13 +1358,13 @@ function montarCombos(lista) {
   }
   if (resto.length) {
     h += '<div class="grade-combos">' + resto.map(c =>
-      '<article class="combo">' +
+      '<article class="combo' + (esgotadoHoje(c) ? " esgotado" : "") + '">' +
         (c.tag ? '<span class="tag">' + esc(c.tag) + "</span>" : "") +
         '<img class="foto" src="' + esc(c.foto_url || "logo.webp") + '" alt="Foto do ' + esc(c.nome) + '" loading="lazy" decoding="async" width="800" height="600">' +
         "<h3>" + esc(c.nome) + "</h3>" +
         (c.descricao ? "<p>" + esc(c.descricao) + "</p>" : "<p></p>") +
         '<span class="ver">Ver e pedir</span>' +
-        '<div class="valor"><strong>' + brl(c.preco) + "</strong>" + (c.preco_antigo ? "<s>" + brl(c.preco_antigo) + "</s>" : "") + "</div>" +
+        '<div class="valor"><strong>' + (esgotadoHoje(c) ? "Esgotado hoje" : brl(c.preco)) + "</strong>" + (c.preco_antigo && !esgotadoHoje(c) ? "<s>" + brl(c.preco_antigo) + "</s>" : "") + "</div>" +
       "</article>").join("") + "</div>";
   }
   $("#combos-conteudo").innerHTML = h;
@@ -1267,9 +1381,10 @@ function montarCardapio(categorias, itens) {
       c.itens.map(it => {
         const texto = '<div class="linha"><span class="nome">' + esc(it.nome) + '</span><span class="pontos"></span>' + htmlPrecoItem(it) + "</div>" +
           ((it.detalhe || it.descricao) ? '<div class="desc">' + esc([it.detalhe, it.descricao].filter(Boolean).join(" — ")) + "</div>" : "");
+        const cls = esgotadoHoje(it) ? " esgotado" : "";
         return it.foto_url
-          ? '<div class="item com-foto"><img src="' + esc(it.foto_url) + '" alt="" loading="lazy" decoding="async"><div>' + texto + "</div></div>"
-          : '<div class="item">' + texto + "</div>";
+          ? '<div class="item com-foto' + cls + '"><img src="' + esc(it.foto_url) + '" alt="" loading="lazy" decoding="async"><div>' + texto + "</div></div>"
+          : '<div class="item' + cls + '">' + texto + "</div>";
       }).join("") +
     "</div>").join("");
   $("#menu-conteudo").innerHTML = abas + '<div class="menu-colunas">' + cartoes + "</div>";
@@ -1313,7 +1428,7 @@ function aplicar(dados) {
     montarDestaques(dados.destaques);
     montarAvisos(dados.avisos);
   } catch (e) { console.warn("Pogili: erro ao montar conteúdo do painel", e); }
-  ligarLinks(); ligarProdutos(); revelar(); atualizarStatus();
+  ligarLinks(); ligarProdutos(); revelar(); atualizarStatus(); prepararAdicionar();
 }
 
 async function carregarPainel() {
@@ -1335,12 +1450,154 @@ async function carregarPainel() {
   } catch (e) { console.warn("Pogili: painel indisponível, usando conteúdo do site.", e); }
 }
 
+/* =====================================================================
+   PEDIDO PELO WHATSAPP (carrinho)
+   ===================================================================== */
+const lerValor = t => { const m = String(t || "").replace(/\s/g, "").match(/R\$([\d.]+,\d{2})/); return m ? Number(m[1].replace(/\./g, "").replace(",", ".")) : null; };
+function lerProduto(el) {
+  if (el.classList.contains("esgotado")) return null;
+  let nome, preco, aPartir = false, tipo;
+  if (el.classList.contains("item")) {
+    tipo = "item"; nome = $(".nome", el)?.textContent.trim();
+    const p = $(".preco", el); if (!p) return null;
+    const c = p.cloneNode(true); $("s", c)?.remove();
+    aPartir = /a partir/i.test(c.textContent); preco = lerValor(c.textContent);
+  } else if (el.classList.contains("combo")) {
+    tipo = "combo"; nome = $("h3", el)?.textContent.trim(); preco = lerValor($(".valor strong", el)?.textContent);
+  } else if (el.classList.contains("destaque")) {
+    tipo = "combo"; nome = $("h3", el)?.textContent.trim(); preco = lerValor($(".por", el)?.textContent);
+  }
+  if (!nome || preco === null) return null;
+  return { k: tipo + ":" + nome, nome, preco, aPartir };
+}
+function prepararAdicionar() {
+  if (document.body.classList.contains("sem-whats")) return;
+  $$(".item").forEach(it => {
+    if ($(".add", it)) return;
+    const prod = lerProduto(it); if (!prod) return;
+    const b = document.createElement("button"); b.type = "button"; b.className = "add"; b.textContent = "+";
+    b.setAttribute("aria-label", "Adicionar " + prod.nome + " ao pedido");
+    b.onclick = e => { e.stopPropagation(); adicionar(prod, b); };
+    $(".linha", it).appendChild(b);
+  });
+  $$(".combo").forEach(c => {
+    if ($(".ver", c)) $(".ver", c).textContent = "Ver detalhes";
+    if ($(".add", c)) return;
+    const prod = lerProduto(c); if (!prod) return;
+    const valor = $(".valor", c), ver = $(".ver", c);
+    const rod = document.createElement("div"); rod.className = "rodape-combo";
+    valor.parentNode.insertBefore(rod, valor); rod.appendChild(valor);
+    const b = document.createElement("button"); b.type = "button"; b.className = "add"; b.textContent = "+ Adicionar";
+    b.onclick = e => { e.stopPropagation(); adicionar(prod, b); };
+    rod.appendChild(b);
+    if (ver) ver.textContent = "Ver detalhes";
+  });
+  $$(".destaque").forEach(d => {
+    if ($(".btn-add-destaque", d)) return;
+    const prod = lerProduto(d); if (!prod) return;
+    const ifood = $(".conteudo .btn", d); if (!ifood) return;
+    const caixa = document.createElement("div"); caixa.className = "acoes-destaque";
+    ifood.parentNode.insertBefore(caixa, ifood); caixa.appendChild(ifood);
+    const b = document.createElement("button"); b.type = "button"; b.className = "btn btn-add-destaque"; b.textContent = "+ Adicionar ao pedido";
+    b.onclick = () => adicionar(prod, b);
+    caixa.appendChild(b);
+  });
+}
+
+let PEDIDO = [];
+try { PEDIDO = JSON.parse(localStorage.getItem("pogili-pedido") || "[]"); } catch {}
+const salvarPedido = () => { try { localStorage.setItem("pogili-pedido", JSON.stringify(PEDIDO)); } catch {} };
+const totalPedido = () => PEDIDO.reduce((s, l) => s + l.preco * l.qtd, 0);
+const qtdPedido = () => PEDIDO.reduce((s, l) => s + l.qtd, 0);
+
+function adicionar(prod, origem) {
+  const l = PEDIDO.find(x => x.k === prod.k);
+  if (l) l.qtd++; else PEDIDO.push({ ...prod, qtd: 1, obs: "" });
+  salvarPedido(); atualizarPedido(true);
+  avisar(prod.nome + " no pedido ✓");
+  registrar("adicionou_ao_pedido", prod.nome);
+}
+function atualizarPedido(pular) {
+  const n = qtdPedido(), t = totalPedido();
+  document.body.classList.toggle("tem-pedido", n > 0);
+  const fab = $("#fab-pedido");
+  fab.classList.toggle("mostra", n > 0);
+  $("#fab-qtd").textContent = n; $("#fab-total").textContent = n ? "· " + brl(t) : "";
+  $("#bc-pedido").textContent = "🛒 " + n + (n === 1 ? " item" : " itens") + " · " + brl(t);
+  if (pular) [fab, $("#bc-pedido")].forEach(el => { el.classList.remove("pula"); void el.offsetWidth; el.classList.add("pula"); });
+  if ($("#gaveta").classList.contains("aberta")) desenharGaveta();
+}
+function desenharGaveta() {
+  const lista = $("#g-lista");
+  const vazio = !PEDIDO.length;
+  $("#g-form").hidden = vazio; $("#g-rodape").hidden = vazio;
+  if (vazio) { lista.innerHTML = '<div class="vazio-p">Seu pedido está vazio.<br>Toque no <b>+</b> ao lado dos itens para adicionar.</div>'; return; }
+  lista.innerHTML = PEDIDO.map((l, i) =>
+    '<div class="linha-ped" data-i="' + i + '"><div class="topo-l"><b>' + esc(l.nome) + '</b>' +
+    '<div class="qtd"><button type="button" data-menos aria-label="Diminuir">−</button><span>' + l.qtd + '</span><button type="button" data-mais aria-label="Aumentar">+</button></div>' +
+    '<span class="vl-l">' + (l.aPartir ? "a partir de " : "") + brl(l.preco * l.qtd) + "</span></div>" +
+    '<input class="entrada-p" data-obs placeholder="Sabor ou observação deste item" value="' + esc(l.obs) + '"></div>').join("");
+  const aPartir = PEDIDO.some(l => l.aPartir);
+  $("#g-total").textContent = (aPartir ? "a partir de " : "") + brl(totalPedido());
+  $("#g-nota-total").textContent = aPartir ? "Alguns itens têm preço “a partir de”: o valor final é confirmado pelo WhatsApp." : "";
+}
+$("#g-lista").addEventListener("click", e => {
+  const linha = e.target.closest("[data-i]"); if (!linha) return;
+  const l = PEDIDO[Number(linha.dataset.i)];
+  if (e.target.closest("[data-mais]")) l.qtd++;
+  else if (e.target.closest("[data-menos]")) { l.qtd--; if (l.qtd <= 0) PEDIDO.splice(Number(linha.dataset.i), 1); }
+  else return;
+  salvarPedido(); atualizarPedido(); desenharGaveta();
+});
+$("#g-lista").addEventListener("input", e => {
+  if (!e.target.matches("[data-obs]")) return;
+  PEDIDO[Number(e.target.closest("[data-i]").dataset.i)].obs = e.target.value; salvarPedido();
+});
+function abrirGaveta() {
+  try { const c = JSON.parse(localStorage.getItem("pogili-cliente") || "{}");
+    if (c.nome && !$("#p-nome").value) $("#p-nome").value = c.nome;
+    if (c.end && !$("#p-end").value) $("#p-end").value = c.end; } catch {}
+  $("#g-erro").hidden = true; $("#g-fechado").hidden = abertoAgora;
+  desenharGaveta();
+  $("#gaveta").classList.add("aberta"); document.body.style.overflow = "hidden"; document.body.classList.add("modal");
+}
+$("#fab-pedido").onclick = abrirGaveta;
+$("#bc-pedido").onclick = abrirGaveta;
+$("#jn-add").onclick = () => { if (produtoAberto) { adicionar(produtoAberto); fecharJanelas(); } };
+$$('input[name="p-tipo"]').forEach(r => r.onchange = () => { $("#p-end-campo").hidden = $('input[name="p-tipo"]:checked').value !== "entrega"; });
+$("#p-pag").onchange = () => { $("#p-troco-campo").hidden = $("#p-pag").value !== "Dinheiro"; };
+$("#g-limpar").onclick = () => { PEDIDO = []; salvarPedido(); atualizarPedido(); desenharGaveta(); };
+$("#g-enviar").onclick = () => {
+  const nome = $("#p-nome").value.trim(), tipo = $('input[name="p-tipo"]:checked').value, end = $("#p-end").value.trim();
+  const erro = $("#g-erro");
+  if (!nome) { erro.textContent = "Escreva seu nome."; erro.hidden = false; $("#p-nome").focus(); return; }
+  if (tipo === "entrega" && !end) { erro.textContent = "Escreva o endereço de entrega."; erro.hidden = false; $("#p-end").focus(); return; }
+  erro.hidden = true;
+  try { localStorage.setItem("pogili-cliente", JSON.stringify({ nome, end })); } catch {}
+  const aPartir = PEDIDO.some(l => l.aPartir);
+  const pag = $("#p-pag").value, troco = $("#p-troco").value.trim(), obs = $("#p-obs").value.trim();
+  const linhas = PEDIDO.map(l => "• " + l.qtd + "x " + l.nome + " — " + (l.aPartir ? "a partir de " : "") + brl(l.preco * l.qtd) + (l.obs.trim() ? "\n   ↳ " + l.obs.trim() : ""));
+  const msg = [
+    "Olá, Pogili! Quero fazer um pedido pelo site:", "",
+    ...linhas, "",
+    "*Total: " + (aPartir ? "a partir de " : "") + brl(totalPedido()) + "*" + (tipo === "entrega" ? " (sem a taxa de entrega)" : ""),
+    "*Nome:* " + nome,
+    tipo === "entrega" ? "*Entrega:* " + end : "*Retirada* na loja",
+    "*Pagamento:* " + pag + (pag === "Dinheiro" && troco ? " (troco para R$ " + troco + ")" : ""),
+    obs ? "*Obs.:* " + obs : ""
+  ].filter((x, i, a) => x !== "" || (a[i - 1] !== "" && i < a.length - 1)).join("\n");
+  registrar("pedido_whatsapp", String(qtdPedido()));
+  window.open(zap(msg), "_blank", "noopener");
+};
+
 /* ---------- início ---------- */
 ligarLinks();
 ligarProdutos();
 revelar();
 iniciarCarrossel();
 atualizarStatus();
+prepararAdicionar();
+atualizarPedido();
 carregarPainel();
 </script>
 </body>

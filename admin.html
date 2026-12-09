@@ -98,6 +98,9 @@ main{max-width:1000px;margin:0 auto;padding:20px 16px 120px}
 .info b{display:block;font-size:.98rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .info > span{display:block;font-size:.84rem;color:var(--suave);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .info .preco{color:var(--vermelho);font-weight:800}
+.chip-esg{flex:none;border:1.5px solid var(--linha);background:#fff;border-radius:999px;padding:6px 10px;font-family:"Poppins";font-weight:600;font-size:.74rem;color:var(--suave);cursor:pointer;white-space:nowrap}
+.chip-esg.on{background:var(--vermelho);border-color:var(--vermelho);color:#fff}
+@media (max-width:420px){.chip-esg{padding:6px 8px;font-size:.7rem}}
 .selo{display:inline-block;font-size:.68rem;font-weight:800;padding:2px 7px;border-radius:6px;margin-left:6px;vertical-align:middle;letter-spacing:.02em}
 .selo.ver{background:#FDECEA;color:var(--vermelho)} .selo.cin{background:#EEE;color:#777} .selo.ama{background:#FFF3CC;color:#8A6400}
 .icones{display:flex;align-items:center;gap:4px;flex:none}
@@ -210,6 +213,7 @@ const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 const brl = v => (v === null || v === undefined || v === "") ? "" : "R$ " + Number(v).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const lerPreco = t => { if (t === null || t === undefined) return null; t = String(t).replace(/[^\d,.-]/g, "").trim(); if (!t) return null;
   if (t.includes(",")) t = t.replace(/\./g, "").replace(",", "."); const n = Number(t); return isNaN(n) ? NaN : Math.round(n * 100) / 100; };
+const hojeSP = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date());
 const precoTexto = v => (v === null || v === undefined) ? "" : Number(v).toFixed(2).replace(".", ",");
 
 function toast(txt, erro) {
@@ -454,7 +458,7 @@ const ICO = {
   mais: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>'
 };
 // monta uma linha de lista com interruptor "aparece no site", ordem e editar
-function linhaRegistro({ r, titulo, sub, foto, selos = "", tabela, vizinhos, aoEditar, semAtivo, semOrdem }) {
+function linhaRegistro({ r, titulo, sub, foto, selos = "", tabela, vizinhos, aoEditar, semAtivo, semOrdem, esgotavel }) {
   const el = document.createElement("div");
   el.className = "linha-reg" + (r.ativo === false ? " inativo" : "");
   const i = vizinhos.indexOf(r);
@@ -464,9 +468,20 @@ function linhaRegistro({ r, titulo, sub, foto, selos = "", tabela, vizinhos, aoE
     '<div class="icones">' +
       (semOrdem ? "" : '<button class="ico ordem" data-sobe title="Subir"' + (i <= 0 ? " disabled" : "") + ">" + ICO.sobe + "</button>" +
                        '<button class="ico ordem" data-desce title="Descer"' + (i >= vizinhos.length - 1 ? " disabled" : "") + ">" + ICO.desce + "</button>") +
+      (esgotavel ? '<button type="button" class="chip-esg' + (r.esgotado_em === hojeSP() ? " on" : "") + '" title="Marca como esgotado só hoje. Amanhã volta sozinho.">' + (r.esgotado_em === hojeSP() ? "Esgotado hoje" : "Esgotou?") + "</button>" : "") +
       (semAtivo ? "" : '<label class="interruptor" title="Aparece no site"><input type="checkbox"' + (r.ativo !== false ? " checked" : "") + "><span></span></label>") +
       '<button class="ico" data-edita title="Editar">' + ICO.edita + "</button>" +
     "</div>";
+  const esg = $(".chip-esg", el);
+  if (esg) esg.onclick = async () => {
+    const ligar = r.esgotado_em !== hojeSP();
+    try {
+      await salvar(tabela, { esgotado_em: ligar ? hojeSP() : null }, r.id);
+      r.esgotado_em = ligar ? hojeSP() : null;
+      esg.classList.toggle("on", ligar); esg.textContent = ligar ? "Esgotado hoje" : "Esgotou?";
+      toast(ligar ? "Marcado como esgotado hoje. Amanhã volta sozinho." : "Disponível de novo");
+    } catch (err) { toast(traduzErro(err), true); }
+  };
   const at = $(".interruptor input", el);
   if (at) at.onchange = async () => {
     try { await salvar(tabela, { ativo: at.checked }, r.id); r.ativo = at.checked; el.classList.toggle("inativo", !at.checked); toast(at.checked ? "Aparece no site" : "Escondido do site"); }
@@ -531,7 +546,7 @@ const TELAS = {
       aoSalvar: o => salvar("categorias", { ...o, ordem: proximaOrdem(cats) }).then(recarregar)
     });
     const btn = document.createElement("button"); btn.className = "btn btn-sec"; btn.innerHTML = ICO.mais + "Nova categoria"; btn.onclick = novaCat;
-    main.appendChild(cabecalho("Cardápio", "Toque num item para editar. O interruptor verde mostra ou esconde do site, sem apagar.", btn));
+    main.appendChild(cabecalho("Cardápio", "Toque num item para editar. <b>Esgotou?</b> marca o item como esgotado só hoje (amanhã volta sozinho). O interruptor verde mostra ou esconde do site.", btn));
     if (!cats.length) main.insertAdjacentHTML("beforeend", '<div class="grupo"><div class="vazio">Nenhuma categoria ainda. Crie a primeira (ex.: Pizzas).</div></div>');
     cats.forEach((c, ci) => {
       const doGrupo = itens.filter(i => i.categoria_id === c.id);
@@ -542,7 +557,7 @@ const TELAS = {
         aoApagar: doGrupo.length ? null : () => apagar("categorias", c.id).then(recarregar)
       }));
       doGrupo.forEach(r => g.appendChild(linhaRegistro({
-        r, tabela: "itens", vizinhos: doGrupo, foto: r.foto_url,
+        r, tabela: "itens", vizinhos: doGrupo, foto: r.foto_url, esgotavel: r.preco !== null && r.preco !== undefined,
         titulo: r.nome,
         sub: '<span class="preco">' + esc((r.prefixo_preco ? r.prefixo_preco + " " : "") + brl(r.preco)) + "</span>" +
              (r.preco_antigo ? ' <s style="opacity:.6">' + brl(r.preco_antigo) + "</s>" : "") + (r.detalhe ? " · " + esc(r.detalhe) : ""),
@@ -598,7 +613,7 @@ const TELAS = {
     const g = grupo("Combos", cs.length + " no total");
     if (!cs.length) g.insertAdjacentHTML("beforeend", '<div class="vazio">Nenhum combo ainda.</div>');
     cs.forEach(r => g.appendChild(linhaRegistro({
-      r, tabela: "combos", vizinhos: cs, foto: r.foto_url, titulo: r.nome,
+      r, tabela: "combos", vizinhos: cs, foto: r.foto_url, titulo: r.nome, esgotavel: true,
       selos: (r.principal ? '<span class="selo ver">DESTAQUE</span>' : "") + (r.tag ? '<span class="selo ama">' + esc(r.tag) + "</span>" : ""),
       sub: '<span class="preco">' + brl(r.preco) + "</span>" + (r.preco_antigo ? ' <s style="opacity:.6">' + brl(r.preco_antigo) + "</s>" : "") + (r.descricao ? " · " + esc(r.descricao) : ""),
       aoEditar: () => abrirFormulario({ titulo: "Editar combo", campos, dados: r, pasta: "combos", aoSalvar: o => gravar(o, r.id), aoApagar: () => apagar("combos", r.id).then(recarregar) })
